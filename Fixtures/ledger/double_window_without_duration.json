@@ -1,0 +1,47 @@
+{
+ "name": "double_window_without_duration",
+ "what_it_protects": "without a duration only the same 60 s count",
+ "input": {
+  "kind": "find_double",
+  "history": [
+   {
+    "ts": 1800000000,
+    "title": "Song",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [],
+  "counted_statuses": [
+   "sending",
+   "sent",
+   "unknown"
+  ],
+  "probes": [
+   {
+    "ts": 1800000059,
+    "title": "Song",
+    "artist": "Band",
+    "dur": null
+   },
+   {
+    "ts": 1800000060,
+    "title": "Song",
+    "artist": "Band",
+    "dur": null
+   },
+   {
+    "ts": 1799999941,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 0
+   }
+  ]
+ },
+ "expected": {
+  "found": [
+   "already on Last.fm",
+   null,
+   "already on Last.fm"
+  ]
+ }
+}

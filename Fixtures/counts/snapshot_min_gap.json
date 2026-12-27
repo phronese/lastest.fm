@@ -1,0 +1,97 @@
+{
+ "name": "snapshot_min_gap",
+ "what_it_protects": "at most one snapshot per hour",
+ "input": {
+  "kind": "snapshot_diff",
+  "steps": [
+   {
+    "at": 1800000000,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800003599,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 4,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800003600,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 4,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "steps": [
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 0,
+     "raised": 0,
+     "baseline": true
+    },
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": null,
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 0,
+     "raised": 1,
+     "baseline": false
+    },
+    "count_changes": [
+     {
+      "pid": "A",
+      "snap_at": 1800003600.0,
+      "prev_snap_at": 1800000000.0,
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "cloud": "matched",
+      "count_before": 3,
+      "count_after": 4,
+      "played": 1000.0
+     }
+    ],
+    "moved_pids": []
+   }
+  ]
+ }
+}

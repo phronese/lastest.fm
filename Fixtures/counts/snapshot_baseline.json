@@ -1,0 +1,48 @@
+{
+ "name": "snapshot_baseline",
+ "what_it_protects": "the first snapshot only records, it reports no plays",
+ "input": {
+  "kind": "snapshot_diff",
+  "steps": [
+   {
+    "at": 1800000000,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     },
+     {
+      "pid": "B",
+      "name": "Two",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 0,
+      "played": null,
+      "cloud": "matched"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "steps": [
+   {
+    "result": {
+     "tracks": 2,
+     "changed": 0,
+     "raised": 0,
+     "baseline": true
+    },
+    "count_changes": [],
+    "moved_pids": []
+   }
+  ]
+ }
+}

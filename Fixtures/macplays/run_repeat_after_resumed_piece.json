@@ -1,0 +1,119 @@
+{
+ "name": "run_repeat_after_resumed_piece",
+ "what_it_protects": "repeat right after a resumed piece is a new run",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000145,
+    "state": "Paused",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800004000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800004055,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800004255,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000145,
+    "until": 1800000145,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 145.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800004000,
+    "end": 1800004055,
+    "until": 1800004055,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 55.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": true,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800004055,
+    "end": 1800004255,
+    "until": 1800004255,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": true,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800004055
+   }
+  ]
+ }
+}

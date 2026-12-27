@@ -1,0 +1,66 @@
+{
+ "name": "pass_too_many_adds_nothing",
+ "what_it_protects": "over 2000 new plays in one snapshot add no rows at all",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   }
+  ],
+  "snapshots": [
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000001",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": null,
+    "count_after": 5000,
+    "played": 1800004500,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": null,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 0,
+  "result": {
+   "added": 0,
+   "waiting": 0,
+   "warn": [
+    "5000 new plays on 1 tracks in one library snapshot, none added"
+   ]
+  },
+  "rows": [],
+  "snap_done": [
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "listener",
+    "added": 0,
+    "note": "5000 new plays on 1 tracks in one library snapshot, none added"
+   }
+  ],
+  "mac_spent": []
+ }
+}

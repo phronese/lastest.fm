@@ -1,0 +1,122 @@
+{
+ "name": "spent_count_arrives_later",
+ "what_it_protects": "a Mac play is subtracted once, in whichever snapshot its count arrives",
+ "input": {
+  "kind": "derive_sequence",
+  "steps": [
+   {
+    "changes": [
+     {
+      "pid": "AAAAAAAAAAAAAAAA",
+      "snap_at": 1800021600,
+      "prev_snap_at": 1800000000,
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.0,
+      "cloud": "matched",
+      "count_before": 3,
+      "count_after": 4,
+      "played": 1799997600,
+      "moved": true
+     }
+    ],
+    "mac_plays": [
+     {
+      "start": 1799997400.0,
+      "end": 1799997600,
+      "title": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.0,
+      "listened": 200.0,
+      "pid": "AAAAAAAAAAAAAAAA",
+      "ok": true,
+      "finished": true,
+      "open": false,
+      "key": [
+       "song",
+       "band"
+      ]
+     }
+    ],
+    "now": 1800021660,
+    "since": 0
+   },
+   {
+    "changes": [
+     {
+      "pid": "AAAAAAAAAAAAAAAA",
+      "snap_at": 1800021600,
+      "prev_snap_at": 1800000000,
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.0,
+      "cloud": "matched",
+      "count_before": 3,
+      "count_after": 4,
+      "played": 1799997600,
+      "moved": true
+     }
+    ],
+    "mac_plays": [
+     {
+      "start": 1799997400.0,
+      "end": 1799997600,
+      "title": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.0,
+      "listened": 200.0,
+      "pid": "AAAAAAAAAAAAAAAA",
+      "ok": true,
+      "finished": true,
+      "open": false,
+      "key": [
+       "song",
+       "band"
+      ]
+     }
+    ],
+    "now": 1800021660,
+    "since": 0
+   }
+  ]
+ },
+ "expected": {
+  "steps": [
+   {
+    "plays": [],
+    "spent_after": [
+     {
+      "start": 1799997400.0,
+      "pid": "AAAAAAAAAAAAAAAA"
+     }
+    ]
+   },
+   {
+    "plays": [
+     {
+      "ts": 1799997400,
+      "title": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.0,
+      "pid": "AAAAAAAAAAAAAAAA",
+      "exact": true,
+      "status": "would_send",
+      "reason": null,
+      "snap_at": 1800021600
+     }
+    ],
+    "spent_after": [
+     {
+      "start": 1799997400.0,
+      "pid": "AAAAAAAAAAAAAAAA"
+     }
+    ]
+   }
+  ]
+ }
+}

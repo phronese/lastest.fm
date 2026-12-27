@@ -1,0 +1,52 @@
+{
+ "name": "end_stop_at_196_9",
+ "what_it_protects": "finished needs all but the last 3 s (stop near the end)",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000196.9,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000196.9,
+    "until": 1800000196.9,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 196.90000009536743,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

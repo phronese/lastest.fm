@@ -1,0 +1,154 @@
+{
+ "name": "batch_accepted",
+ "what_it_protects": "request shape; only pending rows are sent, oldest first",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799996400,
+    "title": "Song 0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799996401,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799999950,
+    "title": "Shadow",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799999940,
+    "title": "Held",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "held",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 2,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 2,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Band",
+       "track[0]": "Song 0",
+       "timestamp[0]": "1799996400",
+       "chosenByUser[0]": "1",
+       "album[0]": "Record",
+       "duration[0]": "200",
+       "artist[1]": "Band",
+       "track[1]": "Song 1",
+       "timestamp[1]": "1799996401",
+       "chosenByUser[1]": "1",
+       "album[1]": "Record",
+       "duration[1]": "200",
+       "format": "json"
+      },
+      "signature_base": "album[0]Recordalbum[1]Recordapi_keyfake-api-keyartist[0]Bandartist[1]BandchosenByUser[0]1chosenByUser[1]1duration[0]200duration[1]200methodtrack.scrobbleskfake-sessiontimestamp[0]1799996400timestamp[1]1799996401track[0]Song 0track[1]Song 1{secret}",
+      "api_sig": "e27df1092ed2e5076c33fec2b0fa6e05"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799996400,
+      "title": "Song 0",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 2,
+      "source": "mac",
+      "ts": 1799996401,
+      "title": "Song 1",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 3,
+      "source": "mac",
+      "ts": 1799999950,
+      "title": "Shadow",
+      "artist": "Band",
+      "status": "would_send",
+      "reason": null,
+      "sent_at": null
+     },
+     {
+      "id": 4,
+      "source": "mac",
+      "ts": 1799999940,
+      "title": "Held",
+      "artist": "Band",
+      "status": "held",
+      "reason": null,
+      "sent_at": null
+     }
+    ]
+   }
+  ]
+ }
+}

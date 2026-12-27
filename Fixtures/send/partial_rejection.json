@@ -1,0 +1,145 @@
+{
+ "name": "partial_rejection",
+ "what_it_protects": "ignored items are rejected with the code and text",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799996400,
+    "title": "Song 0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799996401,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799996402,
+    "title": "Song 2",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [
+   {
+    "type": "http",
+    "status": 200,
+    "body": "{\"scrobbles\": {\"scrobble\": [{\"track\": {\"corrected\": \"0\", \"#text\": \"t\"}, \"artist\": {\"corrected\": \"0\", \"#text\": \"a\"}, \"ignoredMessage\": {\"code\": \"0\", \"#text\": \"\"}}, {\"track\": {\"corrected\": \"0\", \"#text\": \"t\"}, \"artist\": {\"corrected\": \"0\", \"#text\": \"a\"}, \"ignoredMessage\": {\"code\": \"3\", \"#text\": \"Track was ignored\"}}, {\"track\": {\"corrected\": \"0\", \"#text\": \"t\"}, \"artist\": {\"corrected\": \"0\", \"#text\": \"a\"}, \"ignoredMessage\": {\"code\": \"0\", \"#text\": \"\"}}], \"@attr\": {\"accepted\": 2, \"ignored\": 1}}}"
+   }
+  ],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 2,
+     "rejected": 1,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 3,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Band",
+       "track[0]": "Song 0",
+       "timestamp[0]": "1799996400",
+       "chosenByUser[0]": "1",
+       "album[0]": "Record",
+       "duration[0]": "200",
+       "artist[1]": "Band",
+       "track[1]": "Song 1",
+       "timestamp[1]": "1799996401",
+       "chosenByUser[1]": "1",
+       "album[1]": "Record",
+       "duration[1]": "200",
+       "artist[2]": "Band",
+       "track[2]": "Song 2",
+       "timestamp[2]": "1799996402",
+       "chosenByUser[2]": "1",
+       "album[2]": "Record",
+       "duration[2]": "200",
+       "format": "json"
+      },
+      "signature_base": "album[0]Recordalbum[1]Recordalbum[2]Recordapi_keyfake-api-keyartist[0]Bandartist[1]Bandartist[2]BandchosenByUser[0]1chosenByUser[1]1chosenByUser[2]1duration[0]200duration[1]200duration[2]200methodtrack.scrobbleskfake-sessiontimestamp[0]1799996400timestamp[1]1799996401timestamp[2]1799996402track[0]Song 0track[1]Song 1track[2]Song 2{secret}",
+      "api_sig": "fbebf28f958fb4e50b89a2b7134e0086"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799996400,
+      "title": "Song 0",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 2,
+      "source": "mac",
+      "ts": 1799996401,
+      "title": "Song 1",
+      "artist": "Band",
+      "status": "rejected",
+      "reason": "Last.fm ignored it, code 3: Track was ignored",
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 3,
+      "source": "mac",
+      "ts": 1799996402,
+      "title": "Song 2",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     }
+    ]
+   }
+  ]
+ }
+}

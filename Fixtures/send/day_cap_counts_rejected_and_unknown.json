@@ -1,0 +1,79 @@
+{
+ "name": "day_cap_counts_rejected_and_unknown",
+ "what_it_protects": "rejected and unknown rows keep sent_at and count toward the daily cap",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "bulk": 300,
+    "title": "R",
+    "ago": 9000,
+    "status": "rejected",
+    "sent_at": 1799996400
+   },
+   {
+    "bulk": 290,
+    "title": "U",
+    "ago": 7000,
+    "status": "unknown",
+    "sent_at": 1799996400
+   },
+   {
+    "bulk": 20,
+    "title": "Song",
+    "ago": 3600,
+    "status": "pending",
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 10,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": "send cap reached (200 per run, 600 per 24 h), the rest stays pending",
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 10,
+      "first_track": "Song 0",
+      "last_track": "Song 9"
+     }
+    ],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "pending": 10,
+     "rejected": 300,
+     "sent": 10,
+     "unknown": 290
+    }
+   }
+  ]
+ }
+}

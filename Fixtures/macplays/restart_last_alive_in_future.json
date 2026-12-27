@@ -1,0 +1,48 @@
+{
+ "name": "restart_last_alive_in_future",
+ "what_it_protects": "last_alive is bounded by the start event",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000100,
+    "event": "start",
+    "last_alive": 1800000900
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000100,
+    "until": 1800100000,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 100.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

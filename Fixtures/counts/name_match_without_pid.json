@@ -1,0 +1,54 @@
+{
+ "name": "name_match_without_pid",
+ "what_it_protects": "a stream without id matches on normalised title and artist",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800010000
+   }
+  ],
+  "mac_plays": [
+   {
+    "start": 1800004800.0,
+    "end": 1800005000,
+    "title": "SONG!",
+    "artist": "band",
+    "album": "LP",
+    "dur": 200.0,
+    "listened": 200.0,
+    "pid": null,
+    "ok": true,
+    "finished": true,
+    "open": false,
+    "key": [
+     "song",
+     "band"
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "plays": [],
+  "spent_after": [
+   {
+    "start": 1800004800.0,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ],
+  "total_guard": null
+ }
+}

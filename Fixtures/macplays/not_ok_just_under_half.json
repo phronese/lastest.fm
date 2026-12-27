@@ -1,0 +1,52 @@
+{
+ "name": "not_ok_just_under_half",
+ "what_it_protects": "just under half does not pass",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000099.9,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000099.9,
+    "until": 1800000099.9,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 99.90000009536743,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

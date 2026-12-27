@@ -1,0 +1,118 @@
+{
+ "name": "snapshot_date_moves_by_1s",
+ "what_it_protects": "a date that moves 1 s or less is not moved",
+ "input": {
+  "kind": "snapshot_diff",
+  "steps": [
+   {
+    "at": 1800000000,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800003600,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 4,
+      "played": 1001,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800007200,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 5,
+      "played": 1002.5,
+      "cloud": "matched"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "steps": [
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 0,
+     "raised": 0,
+     "baseline": true
+    },
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 0,
+     "raised": 1,
+     "baseline": false
+    },
+    "count_changes": [
+     {
+      "pid": "A",
+      "snap_at": 1800003600.0,
+      "prev_snap_at": 1800000000.0,
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "cloud": "matched",
+      "count_before": 3,
+      "count_after": 4,
+      "played": 1001.0
+     }
+    ],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 1,
+     "raised": 1,
+     "baseline": false
+    },
+    "count_changes": [
+     {
+      "pid": "A",
+      "snap_at": 1800007200.0,
+      "prev_snap_at": 1800003600.0,
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "cloud": "matched",
+      "count_before": 4,
+      "count_after": 5,
+      "played": 1002.5
+     }
+    ],
+    "moved_pids": [
+     "A"
+    ]
+   }
+  ]
+ }
+}

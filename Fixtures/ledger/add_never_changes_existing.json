@@ -1,0 +1,70 @@
+{
+ "name": "add_never_changes_existing",
+ "what_it_protects": "a row that is there is never changed by a second add",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 100,
+     "title": "X",
+     "artist": "Y",
+     "album": "",
+     "dur": null,
+     "pid": null,
+     "exact": false
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 100,
+     "title": "X",
+     "artist": "Y",
+     "album": "",
+     "dur": null,
+     "pid": null,
+     "exact": false
+    },
+    "status": "pending",
+    "reason": "new",
+    "now": 1800001001
+   },
+   {
+    "op": "counts"
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   false,
+   {
+    "would_send": 1
+   }
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "counts",
+    "ts": 100,
+    "title": "X",
+    "artist": "Y",
+    "album": "",
+    "dur": null,
+    "pid": null,
+    "exact": 0,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

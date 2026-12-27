@@ -1,0 +1,25 @@
+{
+ "name": "history_not_yet_time",
+ "what_it_protects": "at most one fetch per 3000 s",
+ "input": {
+  "kind": "history_update",
+  "now": 1800000000,
+  "previous_successful_fetches": [
+   1799997001
+  ],
+  "history_before": [],
+  "app_submissions_and_own_rows": [],
+  "fetched": [
+   {
+    "ts": 1799999900,
+    "title": "Song",
+    "artist": "Band"
+   }
+  ],
+  "fetch_fails": false
+ },
+ "expected": {
+  "result": null,
+  "history_after": []
+ }
+}

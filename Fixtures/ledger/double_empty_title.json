@@ -1,0 +1,40 @@
+{
+ "name": "double_empty_title",
+ "what_it_protects": "a title of only punctuation normalises to nothing and never matches",
+ "input": {
+  "kind": "find_double",
+  "history": [
+   {
+    "ts": 1800000000,
+    "title": "???",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [],
+  "counted_statuses": [
+   "sending",
+   "sent",
+   "unknown"
+  ],
+  "probes": [
+   {
+    "ts": 1800000000,
+    "title": "!!!",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1800000000,
+    "title": "",
+    "artist": "Band",
+    "dur": 200
+   }
+  ]
+ },
+ "expected": {
+  "found": [
+   null,
+   null
+  ]
+ }
+}

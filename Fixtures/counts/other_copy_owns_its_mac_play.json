@@ -1,0 +1,80 @@
+{
+ "name": "other_copy_owns_its_mac_play",
+ "what_it_protects": "a Mac play belongs to the copy whose count rose",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800010000
+   },
+   {
+    "pid": "BBBBBBBBBBBBBBBB",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800005000
+   }
+  ],
+  "mac_plays": [
+   {
+    "start": 1800004800.0,
+    "end": 1800005000,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "listened": 200.0,
+    "pid": "BBBBBBBBBBBBBBBB",
+    "ok": true,
+    "finished": true,
+    "open": false,
+    "key": [
+     "song",
+     "band"
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800009800,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [
+   {
+    "start": 1800004800.0,
+    "pid": "BBBBBBBBBBBBBBBB"
+   }
+  ],
+  "total_guard": null
+ }
+}

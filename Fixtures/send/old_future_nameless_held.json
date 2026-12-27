@@ -1,0 +1,148 @@
+{
+ "name": "old_future_nameless_held",
+ "what_it_protects": "too old, future and nameless rows are held before sending",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1798790400,
+    "title": "Old",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1800000600,
+    "title": "Future",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1798963200,
+    "title": "Fine",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799999990,
+    "title": "x",
+    "artist": "",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 1,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 3,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 1,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Band",
+       "track[0]": "Fine",
+       "timestamp[0]": "1798963200",
+       "chosenByUser[0]": "1",
+       "album[0]": "Record",
+       "duration[0]": "200",
+       "format": "json"
+      },
+      "signature_base": "album[0]Recordapi_keyfake-api-keyartist[0]BandchosenByUser[0]1duration[0]200methodtrack.scrobbleskfake-sessiontimestamp[0]1798963200track[0]Fine{secret}",
+      "api_sig": "eb4b418fb05ebf94a80f0e5e54b5c7e0"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1798790400,
+      "title": "Old",
+      "artist": "Band",
+      "status": "held",
+      "reason": "older than 13 days",
+      "sent_at": null
+     },
+     {
+      "id": 2,
+      "source": "mac",
+      "ts": 1800000600,
+      "title": "Future",
+      "artist": "Band",
+      "status": "held",
+      "reason": "timestamp is in the future",
+      "sent_at": null
+     },
+     {
+      "id": 3,
+      "source": "mac",
+      "ts": 1798963200,
+      "title": "Fine",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 4,
+      "source": "mac",
+      "ts": 1799999990,
+      "title": "x",
+      "artist": "",
+      "status": "held",
+      "reason": "no time, title or artist",
+      "sent_at": null
+     }
+    ]
+   }
+  ]
+ }
+}

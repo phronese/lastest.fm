@@ -1,0 +1,64 @@
+{
+ "name": "resolve_unknown_exact_ts_any_artist",
+ "what_it_protects": "timestamp must be exact; the artist is not compared; sent_at is kept",
+ "input": {
+  "kind": "resolve_unknown",
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799999900,
+    "title": "X",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": 1799999995
+   },
+   {
+    "source": "mac",
+    "ts": 1799999500,
+    "title": "Y",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "history": [
+   {
+    "ts": 1799999900,
+    "title": "x",
+    "artist": "Somebody else"
+   },
+   {
+    "ts": 1799999499,
+    "title": "Y",
+    "artist": "Band"
+   }
+  ]
+ },
+ "expected": {
+  "resolved": 1,
+  "rows": [
+   {
+    "id": 1,
+    "ts": 1799999900,
+    "title": "X",
+    "status": "sent",
+    "reason": "found in the Last.fm history",
+    "sent_at": 1799999995.0
+   },
+   {
+    "id": 2,
+    "ts": 1799999500,
+    "title": "Y",
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   }
+  ]
+ }
+}

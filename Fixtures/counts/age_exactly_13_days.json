@@ -1,0 +1,44 @@
+{
+ "name": "age_exactly_13_days",
+ "what_it_protects": "13 days old is still sent",
+ "input": {
+  "kind": "derive",
+  "now": 1801133000,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800010000
+   }
+  ],
+  "mac_plays": []
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800009800,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

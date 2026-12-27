@@ -1,0 +1,43 @@
+{
+ "name": "open_now_before_start",
+ "what_it_protects": "a clock before the start gives zero listened time",
+ "input": {
+  "kind": "build",
+  "now": 1799999995,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000000,
+    "until": 1800000000,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 0.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": true,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

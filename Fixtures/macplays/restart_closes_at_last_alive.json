@@ -1,0 +1,48 @@
+{
+ "name": "restart_closes_at_last_alive",
+ "what_it_protects": "listener restart with gap: dead time is never listened",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800005000,
+    "event": "start",
+    "last_alive": 1800000080
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000080,
+    "until": 1800100000,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 80.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

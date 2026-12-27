@@ -1,0 +1,26 @@
+{
+ "name": "read_good_file",
+ "what_it_protects": "one JSON object per line; U+2028 inside a string does not split a line",
+ "input": {
+  "kind": "read",
+  "content_base64": "eyJhdCI6IDE4MDAwMDAwMDAsICJldmVudCI6ICJzdGFydCIsICJsYXN0X2FsaXZlIjogbnVsbH0KeyJhdCI6IDE4MDAwMDAwMDEsICJzdGF0ZSI6ICJQbGF5aW5nIiwgIm5hbWUiOiAiU8OpYW5jZeKAqHgiLCAiYXJ0aXN0IjogIkFydGlzdCIsICJhbGJ1bSI6ICJBbGJ1bSIsICJ0b3RhbF9tcyI6IDIwMDAwMCwgInBpZCI6ICJTU1NTU1NTU1NTU1NTU1NTIn0K"
+ },
+ "expected": {
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800000001,
+    "state": "Playing",
+    "name": "Séance x",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "SSSSSSSSSSSSSSSS"
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "name": "periods_mac_off_is_not_gap",
+ "what_it_protects": "time before boot is not blind, the Mac was off",
+ "input": {
+  "kind": "periods",
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800007000,
+    "event": "start",
+    "last_alive": 1800000600,
+    "boot": 1800006900
+   }
+  ],
+  "alive": 1800007100
+ },
+ "expected": {
+  "periods": [
+   [
+    1800000000,
+    1800000600
+   ],
+   [
+    1800007000,
+    1800007100
+   ]
+  ],
+  "gaps": [
+   [
+    1800006900,
+    1800007000
+   ]
+  ]
+ }
+}

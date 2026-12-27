@@ -1,0 +1,83 @@
+{
+ "name": "optional_fields_left_out",
+ "what_it_protects": "album and duration are left out when empty; non-ASCII is signed as UTF-8",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799996400,
+    "title": "Halo",
+    "artist": "Beyoncé",
+    "album": "",
+    "dur": null,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 1,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 1,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Beyoncé",
+       "track[0]": "Halo",
+       "timestamp[0]": "1799996400",
+       "chosenByUser[0]": "1",
+       "format": "json"
+      },
+      "signature_base": "api_keyfake-api-keyartist[0]BeyoncéchosenByUser[0]1methodtrack.scrobbleskfake-sessiontimestamp[0]1799996400track[0]Halo{secret}",
+      "api_sig": "d041e4fa27df92710436b93d9c4f69ae"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799996400,
+      "title": "Halo",
+      "artist": "Beyoncé",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     }
+    ]
+   }
+  ]
+ }
+}

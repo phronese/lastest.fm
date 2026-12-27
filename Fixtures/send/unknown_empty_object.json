@@ -1,0 +1,96 @@
+{
+ "name": "unknown_empty_object",
+ "what_it_protects": "an answer without scrobbles is unknown; unknown rows are never sent again",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "bulk": 60,
+    "title": "Song",
+    "ago": 3600,
+    "status": "pending",
+    "sent_at": null
+   }
+  ],
+  "responses": [
+   {
+    "type": "http",
+    "status": 200,
+    "body": "{}"
+   }
+  ],
+  "runs": [
+   {
+    "now": 1800000000
+   },
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 0,
+     "rejected": 0,
+     "unknown": 50,
+     "held": 0,
+     "warning": "50 scrobbles have an unknown outcome: incomplete or unexpected answer",
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 50,
+      "first_track": "Song 0",
+      "last_track": "Song 49"
+     }
+    ],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "pending": 10,
+     "unknown": 50
+    }
+   },
+   {
+    "result": {
+     "sent": 10,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 10,
+      "first_track": "Song 50",
+      "last_track": "Song 59"
+     }
+    ],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "sent": 10,
+     "unknown": 50
+    }
+   }
+  ]
+ }
+}

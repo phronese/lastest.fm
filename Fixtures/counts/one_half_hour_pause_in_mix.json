@@ -1,0 +1,136 @@
+{
+ "name": "one_half_hour_pause_in_mix",
+ "what_it_protects": "a long pause inside a long mix",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1799998600,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800003700,
+    "state": "Playing",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 1000000,
+    "pid": "0000000000000001"
+   },
+   {
+    "at": 1800004200,
+    "state": "Paused",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 1000000,
+    "pid": "0000000000000001"
+   },
+   {
+    "at": 1800006600,
+    "state": "Playing",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 1000000,
+    "pid": "0000000000000001"
+   },
+   {
+    "at": 1800007100,
+    "state": "Playing",
+    "name": "Song 9",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000009"
+   },
+   {
+    "at": 1800007110,
+    "state": "Stopped",
+    "name": "Song 9",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000009"
+   }
+  ],
+  "snapshots": [
+   1800000000,
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000001",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 1000,
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800007100,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": 1800000000,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 1,
+  "result": {
+   "added": 0,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "mac",
+    "ts": 1800003700,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 1000,
+    "pid": "0000000000000001",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800000000.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": 1800000000.0,
+    "basis": "empty",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "listener",
+    "added": 0,
+    "note": null
+   }
+  ],
+  "mac_spent": [
+   {
+    "start": 1800006600.0,
+    "pid": "0000000000000001",
+    "snap_at": 1800007200.0
+   }
+  ]
+ }
+}

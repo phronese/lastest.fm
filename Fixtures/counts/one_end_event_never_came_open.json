@@ -1,0 +1,94 @@
+{
+ "name": "one_end_event_never_came_open",
+ "what_it_protects": "the library knows it was played to the end while the listener saw no end",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1799998600,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800003700,
+    "state": "Playing",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000001"
+   }
+  ],
+  "snapshots": [
+   1800000000,
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000001",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800003900,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": 1800000000,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 0,
+  "result": {
+   "added": 1,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "counts",
+    "ts": 1800003700,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000001",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800000000.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": 1800000000.0,
+    "basis": "empty",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "listener",
+    "added": 1,
+    "note": null
+   }
+  ],
+  "mac_spent": []
+ }
+}

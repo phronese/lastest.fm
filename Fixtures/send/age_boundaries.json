@@ -1,0 +1,154 @@
+{
+ "name": "age_boundaries",
+ "what_it_protects": "exactly 13 days old and exactly now are sent, 1 s beyond is held",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1798876799,
+    "title": "Older",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1798876800,
+    "title": "Edge",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1800000000,
+    "title": "Now",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1800000001,
+    "title": "Later",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 2,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 2,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 2,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Band",
+       "track[0]": "Edge",
+       "timestamp[0]": "1798876800",
+       "chosenByUser[0]": "1",
+       "album[0]": "Record",
+       "duration[0]": "200",
+       "artist[1]": "Band",
+       "track[1]": "Now",
+       "timestamp[1]": "1800000000",
+       "chosenByUser[1]": "1",
+       "album[1]": "Record",
+       "duration[1]": "200",
+       "format": "json"
+      },
+      "signature_base": "album[0]Recordalbum[1]Recordapi_keyfake-api-keyartist[0]Bandartist[1]BandchosenByUser[0]1chosenByUser[1]1duration[0]200duration[1]200methodtrack.scrobbleskfake-sessiontimestamp[0]1798876800timestamp[1]1800000000track[0]Edgetrack[1]Now{secret}",
+      "api_sig": "ba1eb283109a4804c6d1c3f0fb88e667"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1798876799,
+      "title": "Older",
+      "artist": "Band",
+      "status": "held",
+      "reason": "older than 13 days",
+      "sent_at": null
+     },
+     {
+      "id": 2,
+      "source": "mac",
+      "ts": 1798876800,
+      "title": "Edge",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 3,
+      "source": "mac",
+      "ts": 1800000000,
+      "title": "Now",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 4,
+      "source": "mac",
+      "ts": 1800000001,
+      "title": "Later",
+      "artist": "Band",
+      "status": "held",
+      "reason": "timestamp is in the future",
+      "sent_at": null
+     }
+    ]
+   }
+  ]
+ }
+}

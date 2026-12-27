@@ -1,0 +1,55 @@
+{
+ "name": "periods_damaged",
+ "what_it_protects": "a damaged line is a gap until the next readable event",
+ "input": {
+  "kind": "periods",
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800000100,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000100,
+    "event": "damaged"
+   },
+   {
+    "at": 1800000100,
+    "event": "damaged"
+   },
+   {
+    "at": 1800000300,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ],
+  "alive": 1800000400
+ },
+ "expected": {
+  "periods": [
+   [
+    1800000000,
+    1800000400
+   ]
+  ],
+  "gaps": [
+   [
+    1800000100,
+    1800000300
+   ]
+  ]
+ }
+}

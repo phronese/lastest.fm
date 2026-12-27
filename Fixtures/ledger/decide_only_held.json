@@ -1,0 +1,57 @@
+{
+ "name": "decide_only_held",
+ "what_it_protects": "only held rows can be decided",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "mac",
+    "play": {
+     "ts": 1800000000,
+     "title": "t",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "decide",
+    "ids": [
+     1,
+     99
+    ],
+    "approve": true,
+    "sending": true
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   0
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "mac",
+    "ts": 1800000000,
+    "title": "t",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

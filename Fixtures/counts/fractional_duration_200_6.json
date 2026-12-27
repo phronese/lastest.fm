@@ -1,0 +1,103 @@
+{
+ "name": "fractional_duration_200_6",
+ "what_it_protects": "fractional durations never overlap Mac plays",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.6,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 8,
+    "played": 1800009001.0
+   }
+  ],
+  "mac_plays": [
+   {
+    "start": 1800008800.7,
+    "end": 1800009000.7,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "listened": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "finished": true,
+    "open": false,
+    "key": [
+     "song",
+     "band"
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800007993,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.6,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800008195,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.6,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800008397,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.6,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800008599,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.6,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [
+   {
+    "start": 1800008800.7,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ],
+  "total_guard": null
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "name": "promote_limit",
+ "what_it_protects": "promote_limit caps one run",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "mac",
+    "play": {
+     "ts": 900,
+     "title": "t900",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "mac",
+    "play": {
+     "ts": 1100,
+     "title": "t1100",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "mac",
+    "play": {
+     "ts": 1200,
+     "title": "t1200",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 400,
+     "title": "t400",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 600,
+     "title": "t600",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 700,
+     "title": "t700",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "promote",
+    "config": {
+     "sending_enabled": true,
+     "send_from": {
+      "mac": 1000,
+      "counts": 500
+     },
+     "promote_limit": 1
+    },
+    "app_running": false
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   {
+    "promoted": 1,
+    "warning": null
+   }
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "mac",
+    "ts": 900,
+    "title": "t900",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 2,
+    "source": "mac",
+    "ts": 1100,
+    "title": "t1100",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "pending",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 3,
+    "source": "mac",
+    "ts": 1200,
+    "title": "t1200",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 4,
+    "source": "counts",
+    "ts": 400,
+    "title": "t400",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 5,
+    "source": "counts",
+    "ts": 600,
+    "title": "t600",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 6,
+    "source": "counts",
+    "ts": 700,
+    "title": "t700",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

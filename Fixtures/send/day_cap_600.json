@@ -1,0 +1,116 @@
+{
+ "name": "day_cap_600",
+ "what_it_protects": "at most 600 posted per 24 h",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "bulk": 580,
+    "title": "Done",
+    "ago": 5000,
+    "status": "sent",
+    "sent_at": 1799996400
+   },
+   {
+    "bulk": 30,
+    "title": "Song",
+    "ago": 3600,
+    "status": "pending",
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   },
+   {
+    "now": 1800000000
+   },
+   {
+    "now": 1800086400,
+    "history_fetched_at": 1800086400
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 20,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": "send cap reached (200 per run, 600 per 24 h), the rest stays pending",
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 20,
+      "first_track": "Song 0",
+      "last_track": "Song 19"
+     }
+    ],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "pending": 10,
+     "sent": 600
+    }
+   },
+   {
+    "result": {
+     "sent": 0,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": "send cap reached (200 per run, 600 per 24 h), the rest stays pending",
+     "stopped": null
+    },
+    "requests": [],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "pending": 10,
+     "sent": 600
+    }
+   },
+   {
+    "result": {
+     "sent": 10,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 10,
+      "first_track": "Song 20",
+      "last_track": "Song 29"
+     }
+    ],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "sent": 610
+    }
+   }
+  ]
+ }
+}

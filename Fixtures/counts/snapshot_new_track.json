@@ -1,0 +1,99 @@
+{
+ "name": "snapshot_new_track",
+ "what_it_protects": "a new track has count_before null; a never played one is not reported",
+ "input": {
+  "kind": "snapshot_diff",
+  "steps": [
+   {
+    "at": 1800000000,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800003600,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     },
+     {
+      "pid": "C",
+      "name": "New",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 2,
+      "played": 5500,
+      "cloud": "matched"
+     },
+     {
+      "pid": "D",
+      "name": "Never",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 0,
+      "played": null,
+      "cloud": "matched"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "steps": [
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 0,
+     "raised": 0,
+     "baseline": true
+    },
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 3,
+     "changed": 1,
+     "raised": 1,
+     "baseline": false
+    },
+    "count_changes": [
+     {
+      "pid": "C",
+      "snap_at": 1800003600.0,
+      "prev_snap_at": 1800000000.0,
+      "name": "New",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "cloud": "matched",
+      "count_before": null,
+      "count_after": 2,
+      "played": 5500.0
+     }
+    ],
+    "moved_pids": [
+     "C"
+    ]
+   }
+  ]
+ }
+}

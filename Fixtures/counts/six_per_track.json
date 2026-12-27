@@ -1,0 +1,104 @@
+{
+ "name": "six_per_track",
+ "what_it_protects": "more than 5 per track: all held",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 9,
+    "played": 1800010000
+   }
+  ],
+  "mac_plays": []
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800008795,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "6 plays of one track in one snapshot",
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800008996,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "6 plays of one track in one snapshot",
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800009197,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "6 plays of one track in one snapshot",
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800009398,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "6 plays of one track in one snapshot",
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800009599,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "6 plays of one track in one snapshot",
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800009800,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "held",
+    "reason": "6 plays of one track in one snapshot",
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

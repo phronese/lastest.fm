@@ -1,0 +1,17 @@
+{
+ "name": "no_changes",
+ "what_it_protects": "nothing in, nothing out",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [],
+  "mac_plays": []
+ },
+ "expected": {
+  "plays": [],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

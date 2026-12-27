@@ -1,0 +1,21 @@
+{
+ "name": "read_start_glued_to_broken_line",
+ "what_it_protects": "a start line glued to a broken line is kept",
+ "input": {
+  "kind": "read",
+  "content_base64": "eyJhbGJ1bSI6IkRpeyJhdCI6NS4wLCJldmVudCI6InN0YXJ0IiwibGFzdF9hbGl2ZSI6NC4wfQp7ImF0Ijo2LjAsImV2ZW50Ijoid2FrZSJ9Cg=="
+ },
+ "expected": {
+  "events": [
+   {
+    "at": 5.0,
+    "event": "start",
+    "last_alive": 4.0
+   },
+   {
+    "at": 6.0,
+    "event": "wake"
+   }
+  ]
+ }
+}

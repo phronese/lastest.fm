@@ -1,0 +1,112 @@
+{
+ "name": "resolve_unknown",
+ "what_it_protects": "unknown rows found in the history become sent; empty titles never match",
+ "input": {
+  "kind": "resolve_unknown",
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799999890,
+    "title": "Don't Stop",
+    "artist": "B",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799999895,
+    "title": "Other",
+    "artist": "B",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799999897,
+    "title": "!!!",
+    "artist": "B",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799999950,
+    "title": "Waiting",
+    "artist": "B",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "history": [
+   {
+    "ts": 1799999890,
+    "title": "DON’T STOP",
+    "artist": "B"
+   },
+   {
+    "ts": 1799999896,
+    "title": "Other",
+    "artist": "B"
+   },
+   {
+    "ts": 1799999897,
+    "title": "???",
+    "artist": "B"
+   },
+   {
+    "ts": 1799999950,
+    "title": "Waiting",
+    "artist": "B"
+   }
+  ]
+ },
+ "expected": {
+  "resolved": 1,
+  "rows": [
+   {
+    "id": 1,
+    "ts": 1799999890,
+    "title": "Don't Stop",
+    "status": "sent",
+    "reason": "found in the Last.fm history",
+    "sent_at": 1799999890.0
+   },
+   {
+    "id": 2,
+    "ts": 1799999895,
+    "title": "Other",
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "id": 3,
+    "ts": 1799999897,
+    "title": "!!!",
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "id": 4,
+    "ts": 1799999950,
+    "title": "Waiting",
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ]
+ }
+}

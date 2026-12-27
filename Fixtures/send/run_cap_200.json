@@ -1,0 +1,84 @@
+{
+ "name": "run_cap_200",
+ "what_it_protects": "at most 4 batches of 50 per run, oldest first",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "bulk": 230,
+    "title": "Song",
+    "ago": 3600,
+    "status": "pending",
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 200,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": "send cap reached (200 per run, 600 per 24 h), the rest stays pending",
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 50,
+      "first_track": "Song 0",
+      "last_track": "Song 49"
+     },
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 50,
+      "first_track": "Song 50",
+      "last_track": "Song 99"
+     },
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 50,
+      "first_track": "Song 100",
+      "last_track": "Song 149"
+     },
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 50,
+      "first_track": "Song 150",
+      "last_track": "Song 199"
+     }
+    ],
+    "stopped_file_exists": false,
+    "status_counts": {
+     "pending": 30,
+     "sent": 200
+    }
+   }
+  ]
+ }
+}

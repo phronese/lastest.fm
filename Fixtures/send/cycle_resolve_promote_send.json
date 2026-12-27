@@ -1,0 +1,171 @@
+{
+ "name": "cycle_resolve_promote_send",
+ "what_it_protects": "one run: settle unknowns, promote, send",
+ "input": {
+  "kind": "cycle",
+  "now": 1800000000,
+  "config": {
+   "sending_enabled": true,
+   "send_from": {
+    "mac": 1799992000,
+    "counts": 1799992000
+   }
+  },
+  "app_running": false,
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "history_fetched_at": 1800000000,
+  "history": [
+   {
+    "ts": 1799995000,
+    "title": "Lost",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799997000,
+    "title": "New mac",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799995000,
+    "title": "Lost",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799993000,
+    "title": "Phone",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "Before switch",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799998000,
+    "title": "Held",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "held",
+    "reason": null,
+    "sent_at": null
+   }
+  ]
+ },
+ "expected": {
+  "resolved": 1,
+  "promoted": 2,
+  "promote_warning": null,
+  "result": {
+   "sent": 2,
+   "rejected": 0,
+   "unknown": 0,
+   "held": 0,
+   "warning": null,
+   "stopped": null
+  },
+  "requests": [
+   {
+    "url": "https://ws.audioscrobbler.com/2.0/",
+    "timeout": 30,
+    "count": 2,
+    "params": {
+     "method": "track.scrobble",
+     "artist[0]": "Band",
+     "track[0]": "Phone",
+     "timestamp[0]": "1799993000",
+     "chosenByUser[0]": "1",
+     "album[0]": "Record",
+     "duration[0]": "200",
+     "artist[1]": "Band",
+     "track[1]": "New mac",
+     "timestamp[1]": "1799997000",
+     "chosenByUser[1]": "1",
+     "album[1]": "Record",
+     "duration[1]": "200",
+     "format": "json"
+    },
+    "signature_base": "album[0]Recordalbum[1]Recordapi_keyfake-api-keyartist[0]Bandartist[1]BandchosenByUser[0]1chosenByUser[1]1duration[0]200duration[1]200methodtrack.scrobbleskfake-sessiontimestamp[0]1799993000timestamp[1]1799997000track[0]Phonetrack[1]New mac{secret}",
+    "api_sig": "5db8aa21919f0546bd5a46716f83684c"
+   }
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "mac",
+    "ts": 1799997000,
+    "title": "New mac",
+    "status": "sent",
+    "reason": null,
+    "sent_at": 1800000000.0
+   },
+   {
+    "id": 2,
+    "source": "mac",
+    "ts": 1799995000,
+    "title": "Lost",
+    "status": "sent",
+    "reason": "found in the Last.fm history",
+    "sent_at": 1799995000.0
+   },
+   {
+    "id": 3,
+    "source": "counts",
+    "ts": 1799993000,
+    "title": "Phone",
+    "status": "sent",
+    "reason": null,
+    "sent_at": 1800000000.0
+   },
+   {
+    "id": 4,
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "Before switch",
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "id": 5,
+    "source": "mac",
+    "ts": 1799998000,
+    "title": "Held",
+    "status": "held",
+    "reason": null,
+    "sent_at": null
+   }
+  ]
+ }
+}

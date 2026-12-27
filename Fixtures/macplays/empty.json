@@ -1,0 +1,12 @@
+{
+ "name": "empty",
+ "what_it_protects": "no events give no plays",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": []
+ },
+ "expected": {
+  "plays": []
+ }
+}

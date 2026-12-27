@@ -1,0 +1,80 @@
+{
+ "name": "repeats_stay_after_previous_snapshot",
+ "what_it_protects": "plays that do not fit are packed from the previous snapshot on",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 7,
+    "played": 1800000500
+   }
+  ],
+  "mac_plays": []
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800000000,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800000001,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800000099,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800000300,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

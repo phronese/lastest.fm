@@ -1,0 +1,193 @@
+{
+ "name": "repeats_and_other_songs_pass",
+ "what_it_protects": "a repeat one duration later and another song are not doubles",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [
+   {
+    "ts": 1799994800,
+    "title": "Song",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799995000,
+    "title": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799995192,
+    "title": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799995001,
+    "title": "Other",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799996000,
+    "title": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799995999,
+    "title": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 4,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 4,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Band",
+       "track[0]": "Song",
+       "timestamp[0]": "1799995000",
+       "chosenByUser[0]": "1",
+       "album[0]": "Record",
+       "duration[0]": "200",
+       "artist[1]": "Band",
+       "track[1]": "Other",
+       "timestamp[1]": "1799995001",
+       "chosenByUser[1]": "1",
+       "album[1]": "Record",
+       "duration[1]": "200",
+       "artist[2]": "Band",
+       "track[2]": "Song",
+       "timestamp[2]": "1799995192",
+       "chosenByUser[2]": "1",
+       "album[2]": "Record",
+       "duration[2]": "200",
+       "artist[3]": "Band",
+       "track[3]": "Song",
+       "timestamp[3]": "1799995999",
+       "chosenByUser[3]": "1",
+       "album[3]": "Record",
+       "duration[3]": "200",
+       "format": "json"
+      },
+      "signature_base": "album[0]Recordalbum[1]Recordalbum[2]Recordalbum[3]Recordapi_keyfake-api-keyartist[0]Bandartist[1]Bandartist[2]Bandartist[3]BandchosenByUser[0]1chosenByUser[1]1chosenByUser[2]1chosenByUser[3]1duration[0]200duration[1]200duration[2]200duration[3]200methodtrack.scrobbleskfake-sessiontimestamp[0]1799995000timestamp[1]1799995001timestamp[2]1799995192timestamp[3]1799995999track[0]Songtrack[1]Othertrack[2]Songtrack[3]Song{secret}",
+      "api_sig": "8468c2c1048e976c03324e659b2e466c"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799995000,
+      "title": "Song",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 2,
+      "source": "mac",
+      "ts": 1799995192,
+      "title": "Song",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 3,
+      "source": "counts",
+      "ts": 1799995001,
+      "title": "Other",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     },
+     {
+      "id": 4,
+      "source": "counts",
+      "ts": 1799996000,
+      "title": "Song",
+      "artist": "Band",
+      "status": "would_send",
+      "reason": null,
+      "sent_at": null
+     },
+     {
+      "id": 5,
+      "source": "counts",
+      "ts": 1799995999,
+      "title": "Song",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     }
+    ]
+   }
+  ]
+ }
+}

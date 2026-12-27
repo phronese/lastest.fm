@@ -1,0 +1,63 @@
+{
+ "name": "early_end_on_hold",
+ "what_it_protects": "an early end that is on hold is not subtracted",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 4,
+    "played": 1800010000
+   }
+  ],
+  "mac_plays": [
+   {
+    "start": 1800009809.0,
+    "end": 1800010001,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "listened": 192.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "finished": false,
+    "open": false,
+    "key": [
+     "song",
+     "band"
+    ],
+    "hold": "missed end"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800009800,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

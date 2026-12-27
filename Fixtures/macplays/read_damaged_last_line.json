@@ -1,0 +1,16 @@
+{
+ "name": "read_damaged_last_line",
+ "what_it_protects": "a half written last line is skipped",
+ "input": {
+  "kind": "read",
+  "content_base64": "eyJhdCI6IDEsICJldmVudCI6ICJ3YWtlIn0KeyJhdCI6IDIsICJuYW1lIjogIsM="
+ },
+ "expected": {
+  "events": [
+   {
+    "at": 1,
+    "event": "wake"
+   }
+  ]
+ }
+}

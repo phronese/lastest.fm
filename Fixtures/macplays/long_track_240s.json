@@ -1,0 +1,72 @@
+{
+ "name": "long_track_240s",
+ "what_it_protects": "4-minute rule",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 1200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000240,
+    "state": "Playing",
+    "name": "B",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "BBBBBBBBBBBBBBBB"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000240,
+    "until": 1800000240,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 1200.0,
+    "listened": 240.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800000240,
+    "end": 1800000441.0,
+    "until": 1800100000,
+    "title": "B",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 201.0,
+    "pid": "BBBBBBBBBBBBBBBB",
+    "ok": true,
+    "hold": "passes only through an interval that ran far past the end of the track",
+    "finished": false,
+    "open": true,
+    "key": [
+     "b",
+     "artist"
+    ],
+    "run": 1800000240
+   }
+  ]
+ }
+}

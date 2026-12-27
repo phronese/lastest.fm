@@ -1,0 +1,82 @@
+{
+ "name": "decide_dismiss",
+ "what_it_protects": "a dismissed row stays as rejected so it cannot come back",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1799995000,
+     "title": "H",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "decide",
+    "ids": [
+     1
+    ],
+    "approve": false,
+    "sending": true
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1799995000,
+     "title": "H",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "decide",
+    "ids": [
+     1
+    ],
+    "approve": true,
+    "sending": true
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   1,
+   false,
+   0
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "counts",
+    "ts": 1799995000,
+    "title": "H",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "rejected",
+    "reason": "dismissed by hand",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

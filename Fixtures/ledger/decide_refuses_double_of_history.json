@@ -1,0 +1,63 @@
+{
+ "name": "decide_refuses_double_of_history",
+ "what_it_protects": "approving a play that is on Last.fm is refused",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "history",
+    "ts": 1799995000,
+    "title": "H",
+    "artist": "a"
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1799995000,
+     "title": "H",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "decide",
+    "ids": [
+     1
+    ],
+    "approve": true,
+    "sending": true
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   null,
+   true,
+   0
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "counts",
+    "ts": 1799995000,
+    "title": "H",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": "why",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

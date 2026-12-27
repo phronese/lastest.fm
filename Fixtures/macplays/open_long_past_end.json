@@ -1,0 +1,43 @@
+{
+ "name": "open_long_past_end",
+ "what_it_protects": "an open play that ran far past the end is capped",
+ "input": {
+  "kind": "build",
+  "now": 1800005000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000201.0,
+    "until": 1800005000,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 201.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": "passes only through an interval that ran far past the end of the track",
+    "finished": false,
+    "open": true,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "name": "history_late_arrivals",
+ "what_it_protects": "a scrobble dated before the previous fetch, unknown then and not ours, is late",
+ "input": {
+  "kind": "history_update",
+  "now": 1800000000,
+  "previous_successful_fetches": [
+   1799996400
+  ],
+  "history_before": [],
+  "app_submissions_and_own_rows": [
+   {
+    "start": 1799992000,
+    "title": "Ours"
+   }
+  ],
+  "fetched": [
+   {
+    "ts": 1799992000,
+    "title": "Late",
+    "artist": "Band"
+   },
+   {
+    "ts": 1799992000,
+    "title": "Ours",
+    "artist": "Band"
+   },
+   {
+    "ts": 1799995900,
+    "title": "Recent",
+    "artist": "Band"
+   },
+   {
+    "ts": 1799999900,
+    "title": "New",
+    "artist": "Band"
+   }
+  ],
+  "fetch_fails": false
+ },
+ "expected": {
+  "result": {
+   "rows": 4,
+   "new": 4,
+   "late": 1,
+   "baseline": false
+  },
+  "history_after": [
+   {
+    "ts": 1799992000,
+    "title": "Late",
+    "artist": "Band",
+    "first_seen": 1800000000.0,
+    "baseline": 0,
+    "late": 1
+   },
+   {
+    "ts": 1799992000,
+    "title": "Ours",
+    "artist": "Band",
+    "first_seen": 1800000000.0,
+    "baseline": 0,
+    "late": 0
+   },
+   {
+    "ts": 1799995900,
+    "title": "Recent",
+    "artist": "Band",
+    "first_seen": 1800000000.0,
+    "baseline": 0,
+    "late": 0
+   },
+   {
+    "ts": 1799999900,
+    "title": "New",
+    "artist": "Band",
+    "first_seen": 1800000000.0,
+    "baseline": 0,
+    "late": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "name": "decide_two_copies",
+ "what_it_protects": "of two held rows for one listen only one can be approved",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1799995000,
+     "title": "H",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1799994999,
+     "title": "H",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "decide",
+    "ids": [
+     1,
+     2
+    ],
+    "approve": true,
+    "sending": true
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   true,
+   1
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "counts",
+    "ts": 1799995000,
+    "title": "H",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "pending",
+    "reason": "approved by hand",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 2,
+    "source": "counts",
+    "ts": 1799994999,
+    "title": "H",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": "why",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

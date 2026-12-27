@@ -1,0 +1,148 @@
+{
+ "name": "run_later_pieces_do_not_scrobble",
+ "what_it_protects": "one run-through is one scrobble, even cut into three pieces",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 3600000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800001200,
+    "state": "Paused",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 3600000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800004000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 3600000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800005200,
+    "state": "Paused",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 3600000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800009000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 3600000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800010200,
+    "state": "Playing",
+    "name": "B",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "BBBBBBBBBBBBBBBB"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800001200,
+    "until": 1800001200,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 3600.0,
+    "listened": 1200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800004000,
+    "end": 1800005200,
+    "until": 1800005200,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 3600.0,
+    "listened": 1200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800009000,
+    "end": 1800010200,
+    "until": 1800010200,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 3600.0,
+    "listened": 1200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": true,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800010200,
+    "end": 1800010401.0,
+    "until": 1800100000,
+    "title": "B",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 201.0,
+    "pid": "BBBBBBBBBBBBBBBB",
+    "ok": true,
+    "hold": "passes only through an interval that ran far past the end of the track",
+    "finished": false,
+    "open": true,
+    "key": [
+     "b",
+     "artist"
+    ],
+    "run": 1800010200
+   }
+  ]
+ }
+}

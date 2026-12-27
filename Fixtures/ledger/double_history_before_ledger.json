@@ -1,0 +1,107 @@
+{
+ "name": "double_history_before_ledger",
+ "what_it_protects": "history is named first; which ledger statuses count",
+ "input": {
+  "kind": "find_double",
+  "history": [
+   {
+    "ts": 1800000000,
+    "title": "Song",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "play": {
+     "ts": 1800000010,
+     "title": "Song",
+     "artist": "Band",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "sent"
+   },
+   {
+    "source": "mac",
+    "play": {
+     "ts": 1800001000,
+     "title": "Song",
+     "artist": "Band",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "unknown"
+   },
+   {
+    "source": "mac",
+    "play": {
+     "ts": 1800002000,
+     "title": "Song",
+     "artist": "Band",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "rejected"
+   },
+   {
+    "source": "mac",
+    "play": {
+     "ts": 1800003000,
+     "title": "Song",
+     "artist": "Band",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send"
+   }
+  ],
+  "counted_statuses": [
+   "sending",
+   "sent",
+   "unknown"
+  ],
+  "probes": [
+   {
+    "ts": 1800000010,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1800001000,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1800002000,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1800003000,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   }
+  ]
+ },
+ "expected": {
+  "found": [
+   "already on Last.fm",
+   "already in the ledger",
+   null,
+   null
+  ]
+ }
+}

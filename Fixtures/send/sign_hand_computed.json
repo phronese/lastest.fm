@@ -1,0 +1,18 @@
+{
+ "name": "sign_hand_computed",
+ "what_it_protects": "sorted key+value pairs plus secret, format left out",
+ "input": {
+  "kind": "sign",
+  "params": {
+   "token": "TOK",
+   "method": "auth.getSession",
+   "api_key": "KEY123",
+   "format": "json"
+  },
+  "secret": "secret"
+ },
+ "expected": {
+  "signature_base": "api_keyKEY123methodauth.getSessiontokenTOK{secret}",
+  "api_sig": "50e4ffa23518d5c4b6c800b88dd1f83d"
+ }
+}

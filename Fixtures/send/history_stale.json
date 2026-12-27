@@ -1,0 +1,67 @@
+{
+ "name": "history_stale",
+ "what_it_protects": "a history copy older than 2 h sends nothing",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1799992799,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799996400,
+    "title": "Song 0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 0,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": "the Last.fm history is not up to date, nothing sent",
+     "stopped": null
+    },
+    "requests": [],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799996400,
+      "title": "Song 0",
+      "artist": "Band",
+      "status": "pending",
+      "reason": null,
+      "sent_at": null
+     }
+    ]
+   }
+  ]
+ }
+}

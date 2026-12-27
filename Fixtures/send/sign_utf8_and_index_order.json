@@ -1,0 +1,20 @@
+{
+ "name": "sign_utf8_and_index_order",
+ "what_it_protects": "keys sort as plain strings (artist[10] before artist[2]); md5 over UTF-8",
+ "input": {
+  "kind": "sign",
+  "params": {
+   "track[0]": "Halo",
+   "artist[0]": "Beyoncé",
+   "artist[2]": "b",
+   "artist[10]": "c",
+   "callback": "x",
+   "api_sig": "old"
+  },
+  "secret": "s"
+ },
+ "expected": {
+  "signature_base": "artist[0]Beyoncéartist[10]cartist[2]btrack[0]Halo{secret}",
+  "api_sig": "471c0bf6014527601733f074b77b42f9"
+ }
+}

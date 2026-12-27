@@ -1,0 +1,54 @@
+{
+ "name": "double_normalised_names",
+ "what_it_protects": "case, accents, punctuation and spacing do not matter; artist must match",
+ "input": {
+  "kind": "find_double",
+  "history": [
+   {
+    "ts": 1800000000,
+    "title": "Don’t Stop (Séance)",
+    "artist": "Die Straße"
+   }
+  ],
+  "ledger_rows": [],
+  "counted_statuses": [
+   "sending",
+   "sent",
+   "unknown"
+  ],
+  "probes": [
+   {
+    "ts": 1800000000,
+    "title": "DON'T STOP SEANCE",
+    "artist": "die strasse",
+    "dur": 200
+   },
+   {
+    "ts": 1800000000,
+    "title": "Dont Stop Seance",
+    "artist": "Die Strasse",
+    "dur": 200
+   },
+   {
+    "ts": 1800000000,
+    "title": "Don't Stop",
+    "artist": "Die Straße",
+    "dur": 200
+   },
+   {
+    "ts": 1800000000,
+    "title": "Don't Stop (Séance)",
+    "artist": "Strasse",
+    "dur": 200
+   }
+  ]
+ },
+ "expected": {
+  "found": [
+   "already on Last.fm",
+   "already on Last.fm",
+   null,
+   null
+  ]
+ }
+}

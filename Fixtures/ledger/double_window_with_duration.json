@@ -1,0 +1,61 @@
+{
+ "name": "double_window_with_duration",
+ "what_it_protects": "a double starts less than 0.9 x duration away",
+ "input": {
+  "kind": "find_double",
+  "history": [
+   {
+    "ts": 1800000000,
+    "title": "Song",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [],
+  "counted_statuses": [
+   "sending",
+   "sent",
+   "unknown"
+  ],
+  "probes": [
+   {
+    "ts": 1800000000,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1800000179,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1800000180,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1799999821,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   },
+   {
+    "ts": 1799999820,
+    "title": "Song",
+    "artist": "Band",
+    "dur": 200
+   }
+  ]
+ },
+ "expected": {
+  "found": [
+   "already on Last.fm",
+   "already on Last.fm",
+   null,
+   "already on Last.fm",
+   null
+  ]
+ }
+}

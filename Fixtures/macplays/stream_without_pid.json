@@ -1,0 +1,90 @@
+{
+ "name": "stream_without_pid",
+ "what_it_protects": "without ids the normalised title and artist identify the track (accents, case)",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "Séance",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": null
+   },
+   {
+    "at": 1800000050,
+    "state": "Paused",
+    "name": "Séance",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": null
+   },
+   {
+    "at": 1800000070,
+    "state": "Playing",
+    "name": "seance",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": null
+   },
+   {
+    "at": 1800000220,
+    "state": "Playing",
+    "name": "Next",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": null
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000220,
+    "until": 1800000220,
+    "title": "Séance",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 200.0,
+    "pid": null,
+    "ok": true,
+    "hold": null,
+    "finished": true,
+    "open": false,
+    "key": [
+     "seance",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800000220,
+    "end": 1800000421.0,
+    "until": 1800100000,
+    "title": "Next",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 200.0,
+    "listened": 201.0,
+    "pid": null,
+    "ok": true,
+    "hold": "passes only through an interval that ran far past the end of the track",
+    "finished": false,
+    "open": true,
+    "key": [
+     "next",
+     "artist"
+    ],
+    "run": 1800000220
+   }
+  ]
+ }
+}

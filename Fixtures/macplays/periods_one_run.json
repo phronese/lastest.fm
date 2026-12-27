@@ -1,0 +1,42 @@
+{
+ "name": "periods_one_run",
+ "what_it_protects": "heartbeat extends the running period",
+ "input": {
+  "kind": "periods",
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800000010,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000200,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ],
+  "alive": 1800000900
+ },
+ "expected": {
+  "periods": [
+   [
+    1800000000,
+    1800000900
+   ]
+  ],
+  "gaps": []
+ }
+}

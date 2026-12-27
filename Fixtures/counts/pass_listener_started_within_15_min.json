@@ -1,0 +1,77 @@
+{
+ "name": "pass_listener_started_within_15_min",
+ "what_it_protects": "a listener that started under 15 minutes before the previous snapshot does not cover it",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1800003000,
+    "event": "start",
+    "last_alive": null
+   }
+  ],
+  "snapshots": [
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000002",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800004500,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": null,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 0,
+  "result": {
+   "added": 1,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "counts",
+    "ts": 1800004300,
+    "title": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000002",
+    "exact": 1,
+    "status": "held",
+    "reason": "the Mac log does not cover this period, cannot subtract Mac plays"
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "no log",
+    "added": 1,
+    "note": null
+   }
+  ],
+  "mac_spent": []
+ }
+}

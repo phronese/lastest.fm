@@ -1,0 +1,39 @@
+{
+ "name": "periods_boot_before_gap",
+ "what_it_protects": "a boot older than the gap does not widen it",
+ "input": {
+  "kind": "periods",
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800001200,
+    "event": "start",
+    "last_alive": 1800000600,
+    "boot": 1799999500
+   }
+  ],
+  "alive": null
+ },
+ "expected": {
+  "periods": [
+   [
+    1800000000,
+    1800000600
+   ],
+   [
+    1800001200,
+    1800001200
+   ]
+  ],
+  "gaps": [
+   [
+    1800000600,
+    1800001200
+   ]
+  ]
+ }
+}

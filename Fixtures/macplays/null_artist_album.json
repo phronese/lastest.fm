@@ -1,0 +1,43 @@
+{
+ "name": "null_artist_album",
+ "what_it_protects": "null artist and album become empty strings",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": null,
+    "album": null,
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000201.0,
+    "until": 1800100000,
+    "title": "A",
+    "artist": "",
+    "album": "",
+    "dur": 200.0,
+    "listened": 201.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": "passes only through an interval that ran far past the end of the track",
+    "finished": false,
+    "open": true,
+    "key": [
+     "a",
+     ""
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

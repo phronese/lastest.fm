@@ -1,0 +1,169 @@
+{
+ "name": "pass_listener_gap",
+ "what_it_protects": "plays that may fall in a listener gap are held",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800004800,
+    "event": "start",
+    "last_alive": 1800004200
+   }
+  ],
+  "snapshots": [
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000002",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800004500,
+    "moved": true
+   },
+   {
+    "pid": "0000000000000003",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 3",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800004190,
+    "moved": true
+   },
+   {
+    "pid": "0000000000000004",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 4",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800004990,
+    "moved": true
+   },
+   {
+    "pid": "0000000000000005",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 5",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 2,
+    "played": 1800006600,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": null,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 0,
+  "result": {
+   "added": 5,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "counts",
+    "ts": 1800003990,
+    "title": "Song 3",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000003",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   },
+   {
+    "source": "counts",
+    "ts": 1800004300,
+    "title": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000002",
+    "exact": 1,
+    "status": "held",
+    "reason": "listener was not running, cannot subtract Mac plays"
+   },
+   {
+    "source": "counts",
+    "ts": 1800004790,
+    "title": "Song 4",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000004",
+    "exact": 1,
+    "status": "held",
+    "reason": "listener was not running, cannot subtract Mac plays"
+   },
+   {
+    "source": "counts",
+    "ts": 1800006199,
+    "title": "Song 5",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000005",
+    "exact": 0,
+    "status": "held",
+    "reason": "listener was not running, cannot subtract Mac plays"
+   },
+   {
+    "source": "counts",
+    "ts": 1800006400,
+    "title": "Song 5",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000005",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "listener",
+    "added": 5,
+    "note": null
+   }
+  ],
+  "mac_spent": []
+ }
+}

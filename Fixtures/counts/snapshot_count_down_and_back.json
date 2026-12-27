@@ -1,0 +1,143 @@
+{
+ "name": "snapshot_count_down_and_back",
+ "what_it_protects": "a count that drops or a track that returns is not a rise",
+ "input": {
+  "kind": "snapshot_diff",
+  "steps": [
+   {
+    "at": 1800000000,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     },
+     {
+      "pid": "B",
+      "name": "Two",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800003600,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 2,
+      "played": 1000,
+      "cloud": "matched"
+     },
+     {
+      "pid": "B",
+      "name": "Two",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800007200,
+    "tracks": [
+     {
+      "pid": "B",
+      "name": "Two",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   },
+   {
+    "at": 1800010800,
+    "tracks": [
+     {
+      "pid": "A",
+      "name": "Song",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 2,
+      "played": 1000,
+      "cloud": "matched"
+     },
+     {
+      "pid": "B",
+      "name": "Two",
+      "artist": "Band",
+      "album": "LP",
+      "dur": 200.5,
+      "count": 3,
+      "played": 1000,
+      "cloud": "matched"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "steps": [
+   {
+    "result": {
+     "tracks": 2,
+     "changed": 0,
+     "raised": 0,
+     "baseline": true
+    },
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 2,
+     "changed": 0,
+     "raised": 0,
+     "baseline": false
+    },
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 1,
+     "changed": 0,
+     "raised": 0,
+     "baseline": false
+    },
+    "count_changes": [],
+    "moved_pids": []
+   },
+   {
+    "result": {
+     "tracks": 2,
+     "changed": 0,
+     "raised": 0,
+     "baseline": false
+    },
+    "count_changes": [],
+    "moved_pids": []
+   }
+  ]
+ }
+}

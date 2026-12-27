@@ -1,0 +1,20 @@
+{
+ "name": "read_damaged_first_line",
+ "what_it_protects": "a damaged first line gets time 0",
+ "input": {
+  "kind": "read",
+  "content_base64": "eAp7ImF0IjogMywgImV2ZW50IjogIndha2UifQo="
+ },
+ "expected": {
+  "events": [
+   {
+    "at": 0.0,
+    "event": "damaged"
+   },
+   {
+    "at": 3,
+    "event": "wake"
+   }
+  ]
+ }
+}

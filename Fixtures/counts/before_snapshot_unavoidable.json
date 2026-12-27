@@ -1,0 +1,56 @@
+{
+ "name": "before_snapshot_unavoidable",
+ "what_it_protects": "the dated play itself began before the snapshot",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 5,
+    "played": 1800000100
+   }
+  ],
+  "mac_plays": []
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1799999699,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1799999900,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

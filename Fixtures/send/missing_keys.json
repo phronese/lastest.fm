@@ -1,0 +1,63 @@
+{
+ "name": "missing_keys",
+ "what_it_protects": "unreadable keys: warning, rows stay pending",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": null,
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799996400,
+    "title": "Song 0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 0,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": "could not load the Last.fm keys (JSONDecodeError), nothing sent",
+     "stopped": null
+    },
+    "requests": [],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799996400,
+      "title": "Song 0",
+      "artist": "Band",
+      "status": "pending",
+      "reason": null,
+      "sent_at": null
+     }
+    ]
+   }
+  ]
+ }
+}

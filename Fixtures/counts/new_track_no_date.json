@@ -1,0 +1,56 @@
+{
+ "name": "new_track_no_date",
+ "what_it_protects": "new track without a date",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": null,
+    "count_after": 2,
+    "played": null
+   }
+  ],
+  "mac_plays": []
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800021198,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "new track with an existing count",
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800021399,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "held",
+    "reason": "new track with an existing count",
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [],
+  "total_guard": null
+ }
+}

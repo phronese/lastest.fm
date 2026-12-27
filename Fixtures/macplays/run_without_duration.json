@@ -1,0 +1,90 @@
+{
+ "name": "run_without_duration",
+ "what_it_protects": "without a duration nothing is ok",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": null,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000120,
+    "state": "Paused",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": null,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800004000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": null,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800004200,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": null,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000120,
+    "until": 1800000120,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": null,
+    "listened": 120.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800004000,
+    "end": 1800004200,
+    "until": 1800004200,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": null,
+    "listened": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800004000
+   }
+  ]
+ }
+}

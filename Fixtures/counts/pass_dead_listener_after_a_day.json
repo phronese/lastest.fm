@@ -1,0 +1,102 @@
+{
+ "name": "pass_dead_listener_after_a_day",
+ "what_it_protects": "after 24 h a snapshot stops waiting for a heartbeat; only the time after the last heartbeat is blind",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800093600,
+  "listener_alive": 1800004600,
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   }
+  ],
+  "snapshots": [
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000002",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800004500,
+    "moved": true
+   },
+   {
+    "pid": "0000000000000003",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 3",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800005100,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": null,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 0,
+  "result": {
+   "added": 2,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "counts",
+    "ts": 1800004300,
+    "title": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000002",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   },
+   {
+    "source": "counts",
+    "ts": 1800004900,
+    "title": "Song 3",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000003",
+    "exact": 1,
+    "status": "held",
+    "reason": "listener was not running, cannot subtract Mac plays"
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "listener",
+    "added": 2,
+    "note": null
+   }
+  ],
+  "mac_spent": []
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "name": "open_held_13_days",
+ "what_it_protects": "held rows are listed while they can still be sent, oldest first",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1799996400,
+     "title": "H3600",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1798963200,
+     "title": "H1036800",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1798790400,
+     "title": "H1209600",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "counts",
+    "play": {
+     "ts": 1798876800,
+     "title": "H1123200",
+     "artist": "a",
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "held",
+    "reason": "why",
+    "now": 1800001000
+   },
+   {
+    "op": "open_held",
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   true,
+   true,
+   true,
+   [
+    2,
+    1
+   ]
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "counts",
+    "ts": 1799996400,
+    "title": "H3600",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": "why",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 2,
+    "source": "counts",
+    "ts": 1798963200,
+    "title": "H1036800",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": "why",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 3,
+    "source": "counts",
+    "ts": 1798790400,
+    "title": "H1209600",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": "why",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   },
+   {
+    "id": 4,
+    "source": "counts",
+    "ts": 1798876800,
+    "title": "H1123200",
+    "artist": "a",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "held",
+    "reason": "why",
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}

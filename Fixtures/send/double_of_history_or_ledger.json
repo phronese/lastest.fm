@@ -1,0 +1,199 @@
+{
+ "name": "double_of_history_or_ledger",
+ "what_it_protects": "on Last.fm or sent, unknown, sending before: held",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [
+   {
+    "ts": 1799994900,
+    "title": "SONG!",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799995000,
+    "title": "Song",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "T0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "sent",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799991100,
+    "title": "T0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "T1",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799991100,
+    "title": "T1",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "T2",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "sending",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799991100,
+    "title": "T2",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 0,
+     "rejected": 0,
+     "unknown": 1,
+     "held": 4,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799995000,
+      "title": "Song",
+      "artist": "Band",
+      "status": "held",
+      "reason": "already on Last.fm",
+      "sent_at": null
+     },
+     {
+      "id": 2,
+      "source": "mac",
+      "ts": 1799991000,
+      "title": "T0",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": null
+     },
+     {
+      "id": 3,
+      "source": "counts",
+      "ts": 1799991100,
+      "title": "T0",
+      "artist": "Band",
+      "status": "held",
+      "reason": "already in the ledger",
+      "sent_at": null
+     },
+     {
+      "id": 4,
+      "source": "mac",
+      "ts": 1799991000,
+      "title": "T1",
+      "artist": "Band",
+      "status": "unknown",
+      "reason": null,
+      "sent_at": null
+     },
+     {
+      "id": 5,
+      "source": "counts",
+      "ts": 1799991100,
+      "title": "T1",
+      "artist": "Band",
+      "status": "held",
+      "reason": "already in the ledger",
+      "sent_at": null
+     },
+     {
+      "id": 6,
+      "source": "mac",
+      "ts": 1799991000,
+      "title": "T2",
+      "artist": "Band",
+      "status": "unknown",
+      "reason": "an earlier run stopped while sending",
+      "sent_at": null
+     },
+     {
+      "id": 7,
+      "source": "counts",
+      "ts": 1799991100,
+      "title": "T2",
+      "artist": "Band",
+      "status": "held",
+      "reason": "already in the ledger",
+      "sent_at": null
+     }
+    ]
+   }
+  ]
+ }
+}

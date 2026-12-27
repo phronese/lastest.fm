@@ -1,0 +1,108 @@
+{
+ "name": "repeats_avoid_mac_plays",
+ "what_it_protects": "estimated times never overlap a Mac play, finished or not",
+ "input": {
+  "kind": "derive",
+  "now": 1800021660,
+  "since": 0,
+  "spent": [],
+  "changes": [
+   {
+    "pid": "AAAAAAAAAAAAAAAA",
+    "snap_at": 1800021600,
+    "prev_snap_at": 1800000000,
+    "name": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "cloud": "matched",
+    "count_before": 3,
+    "count_after": 7,
+    "played": 1800010000
+   }
+  ],
+  "mac_plays": [
+   {
+    "start": 1800009500.0,
+    "end": 1800009700,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "listened": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "finished": true,
+    "open": false,
+    "key": [
+     "song",
+     "band"
+    ]
+   },
+   {
+    "start": 1800009280,
+    "end": 1800009400,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "listened": 120,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "finished": false,
+    "open": false,
+    "key": [
+     "song",
+     "band"
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "ts": 1800008878,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800009079,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": false,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   },
+   {
+    "ts": 1800009800,
+    "title": "Song",
+    "artist": "Band",
+    "album": "LP",
+    "dur": 200.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "exact": true,
+    "status": "would_send",
+    "reason": null,
+    "snap_at": 1800021600
+   }
+  ],
+  "spent_after": [
+   {
+    "start": 1800009500.0,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ],
+  "total_guard": null
+ }
+}

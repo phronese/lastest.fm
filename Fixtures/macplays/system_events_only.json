@@ -1,0 +1,35 @@
+{
+ "name": "system_events_only",
+ "what_it_protects": "system events and a stop without a track create nothing",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800000001,
+    "event": "sleep"
+   },
+   {
+    "at": 1800000002,
+    "event": "wake"
+   },
+   {
+    "at": 1800000003,
+    "state": "Stopped",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 200000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": []
+ }
+}

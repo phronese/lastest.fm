@@ -1,0 +1,91 @@
+{
+ "name": "single_item_answer",
+ "what_it_protects": "Last.fm returns an object, not a list, for one item",
+ "input": {
+  "kind": "send",
+  "config": {
+   "sending_enabled": true
+  },
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "stopped_file": false,
+  "lock_busy": false,
+  "history_fetched_at": 1800000000,
+  "history_fetch_failed_at": null,
+  "history": [],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799996399,
+    "title": "Song 0",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "pending",
+    "reason": null,
+    "sent_at": null
+   }
+  ],
+  "responses": [
+   {
+    "type": "http",
+    "status": 200,
+    "body": "{\"scrobbles\": {\"scrobble\": {\"track\": {\"corrected\": \"0\", \"#text\": \"t\"}, \"artist\": {\"corrected\": \"0\", \"#text\": \"a\"}, \"ignoredMessage\": {\"code\": \"0\", \"#text\": \"\"}, \"timestamp\": \"1799996399\"}, \"@attr\": {\"accepted\": 1, \"ignored\": 0}}}"
+   }
+  ],
+  "runs": [
+   {
+    "now": 1800000000
+   }
+  ]
+ },
+ "expected": {
+  "runs": [
+   {
+    "result": {
+     "sent": 1,
+     "rejected": 0,
+     "unknown": 0,
+     "held": 0,
+     "warning": null,
+     "stopped": null
+    },
+    "requests": [
+     {
+      "url": "https://ws.audioscrobbler.com/2.0/",
+      "timeout": 30,
+      "count": 1,
+      "params": {
+       "method": "track.scrobble",
+       "artist[0]": "Band",
+       "track[0]": "Song 0",
+       "timestamp[0]": "1799996399",
+       "chosenByUser[0]": "1",
+       "album[0]": "Record",
+       "duration[0]": "200",
+       "format": "json"
+      },
+      "signature_base": "album[0]Recordapi_keyfake-api-keyartist[0]BandchosenByUser[0]1duration[0]200methodtrack.scrobbleskfake-sessiontimestamp[0]1799996399track[0]Song 0{secret}",
+      "api_sig": "0d7c5906e7e94d465b3da019e7678061"
+     }
+    ],
+    "stopped_file_exists": false,
+    "rows": [
+     {
+      "id": 1,
+      "source": "mac",
+      "ts": 1799996399,
+      "title": "Song 0",
+      "artist": "Band",
+      "status": "sent",
+      "reason": null,
+      "sent_at": 1800000000.0
+     }
+    ]
+   }
+  ]
+ }
+}

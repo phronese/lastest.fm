@@ -1,0 +1,89 @@
+{
+ "name": "slept_long_pause_new_piece",
+ "what_it_protects": "a pause after a long sleep starts a new piece",
+ "input": {
+  "kind": "build",
+  "now": 1800100000,
+  "events": [
+   {
+    "at": 1800000000,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 400000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800000250,
+    "event": "sleep"
+   },
+   {
+    "at": 1800002600,
+    "event": "wake"
+   },
+   {
+    "at": 1800002610,
+    "state": "Playing",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 400000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   },
+   {
+    "at": 1800002640,
+    "state": "Paused",
+    "name": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "total_ms": 400000,
+    "pid": "AAAAAAAAAAAAAAAA"
+   }
+  ]
+ },
+ "expected": {
+  "plays": [
+   {
+    "start": 1800000000,
+    "end": 1800000250,
+    "until": 1800002610,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 400.0,
+    "listened": 250.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": true,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   },
+   {
+    "start": 1800002610,
+    "end": 1800002640,
+    "until": 1800002640,
+    "title": "A",
+    "artist": "Artist",
+    "album": "Album",
+    "dur": 400.0,
+    "listened": 30.0,
+    "pid": "AAAAAAAAAAAAAAAA",
+    "ok": false,
+    "hold": null,
+    "finished": false,
+    "open": false,
+    "key": [
+     "a",
+     "artist"
+    ],
+    "run": 1800000000
+   }
+  ]
+ }
+}

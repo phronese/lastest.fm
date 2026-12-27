@@ -1,0 +1,21 @@
+{
+ "name": "history_fetch_error",
+ "what_it_protects": "a failed fetch is recorded and stops nothing",
+ "input": {
+  "kind": "history_update",
+  "now": 1800000000,
+  "previous_successful_fetches": [
+   1799996000
+  ],
+  "history_before": [],
+  "app_submissions_and_own_rows": [],
+  "fetched": [],
+  "fetch_fails": true
+ },
+ "expected": {
+  "result": {
+   "error": true
+  },
+  "history_after": []
+ }
+}

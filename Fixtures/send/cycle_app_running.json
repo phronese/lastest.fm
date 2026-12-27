@@ -1,0 +1,165 @@
+{
+ "name": "cycle_app_running",
+ "what_it_protects": "with Last.fm.app running Mac plays are closed, counts plays still go",
+ "input": {
+  "kind": "cycle",
+  "now": 1800000000,
+  "config": {
+   "sending_enabled": true,
+   "send_from": {
+    "mac": 1799992000,
+    "counts": 1799992000
+   }
+  },
+  "app_running": true,
+  "keys": {
+   "api_key": "fake-api-key",
+   "shared_secret": "fake-secret",
+   "session_key": "fake-session"
+  },
+  "history_fetched_at": 1800000000,
+  "history": [
+   {
+    "ts": 1799995000,
+    "title": "Lost",
+    "artist": "Band"
+   }
+  ],
+  "ledger_rows": [
+   {
+    "source": "mac",
+    "ts": 1799997000,
+    "title": "New mac",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799995000,
+    "title": "Lost",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "unknown",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "counts",
+    "ts": 1799993000,
+    "title": "Phone",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "Before switch",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "source": "mac",
+    "ts": 1799998000,
+    "title": "Held",
+    "artist": "Band",
+    "album": "Record",
+    "dur": 200.4,
+    "status": "held",
+    "reason": null,
+    "sent_at": null
+   }
+  ]
+ },
+ "expected": {
+  "resolved": 1,
+  "promoted": 1,
+  "promote_warning": "Last.fm.app is still running, Mac plays are left to it",
+  "result": {
+   "sent": 1,
+   "rejected": 0,
+   "unknown": 0,
+   "held": 0,
+   "warning": null,
+   "stopped": null
+  },
+  "requests": [
+   {
+    "url": "https://ws.audioscrobbler.com/2.0/",
+    "timeout": 30,
+    "count": 1,
+    "params": {
+     "method": "track.scrobble",
+     "artist[0]": "Band",
+     "track[0]": "Phone",
+     "timestamp[0]": "1799993000",
+     "chosenByUser[0]": "1",
+     "album[0]": "Record",
+     "duration[0]": "200",
+     "format": "json"
+    },
+    "signature_base": "album[0]Recordapi_keyfake-api-keyartist[0]BandchosenByUser[0]1duration[0]200methodtrack.scrobbleskfake-sessiontimestamp[0]1799993000track[0]Phone{secret}",
+    "api_sig": "21f24c320b5951f8aed308dce5d78036"
+   }
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "mac",
+    "ts": 1799997000,
+    "title": "New mac",
+    "status": "rejected",
+    "reason": "Last.fm.app was running and scrobbles this play itself",
+    "sent_at": null
+   },
+   {
+    "id": 2,
+    "source": "mac",
+    "ts": 1799995000,
+    "title": "Lost",
+    "status": "sent",
+    "reason": "found in the Last.fm history",
+    "sent_at": 1799995000.0
+   },
+   {
+    "id": 3,
+    "source": "counts",
+    "ts": 1799993000,
+    "title": "Phone",
+    "status": "sent",
+    "reason": null,
+    "sent_at": 1800000000.0
+   },
+   {
+    "id": 4,
+    "source": "mac",
+    "ts": 1799991000,
+    "title": "Before switch",
+    "status": "would_send",
+    "reason": null,
+    "sent_at": null
+   },
+   {
+    "id": 5,
+    "source": "mac",
+    "ts": 1799998000,
+    "title": "Held",
+    "status": "held",
+    "reason": null,
+    "sent_at": null
+   }
+  ]
+ }
+}

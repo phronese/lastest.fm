@@ -1,0 +1,57 @@
+{
+ "name": "pass_snapshot_too_young",
+ "what_it_protects": "a snapshot waits 120 s for Mac events to be written",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800007260,
+  "listener_alive": 1800007265,
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   }
+  ],
+  "snapshots": [
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000002",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 0,
+    "count_after": 1,
+    "played": 1800006600,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": null,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 0,
+  "result": {
+   "added": 0,
+   "waiting": 1,
+   "warn": []
+  },
+  "rows": [],
+  "snap_done": [
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   }
+  ],
+  "mac_spent": []
+ }
+}

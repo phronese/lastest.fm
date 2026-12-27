@@ -1,0 +1,101 @@
+{
+ "name": "pass_mac_plays_closed_ok_only",
+ "what_it_protects": "only closed plays that pass enter the ledger",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1800000000,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800000010,
+    "state": "Playing",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000001"
+   },
+   {
+    "at": 1800000210,
+    "state": "Stopped",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000001"
+   },
+   {
+    "at": 1800000400,
+    "state": "Playing",
+    "name": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000002"
+   },
+   {
+    "at": 1800000420,
+    "state": "Stopped",
+    "name": "Song 2",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000002"
+   },
+   {
+    "at": 1800021450,
+    "state": "Playing",
+    "name": "Song 3",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000003"
+   }
+  ],
+  "snapshots": [
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [],
+  "lastfm_history": [],
+  "begin_at": null,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 1,
+  "result": {
+   "added": 0,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "mac",
+    "ts": 1800000010,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000001",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   }
+  ],
+  "mac_spent": []
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "name": "read_damaged_middle_line",
+ "what_it_protects": "a damaged line in the middle becomes a lost event at the previous time",
+ "input": {
+  "kind": "read",
+  "content_base64": "eyJhdCI6IDEsICJldmVudCI6ICJ3YWtlIn0KeyJhdCI6IDIsICJuYQp7ImF0IjogMywgImV2ZW50IjogIndha2UifQo="
+ },
+ "expected": {
+  "events": [
+   {
+    "at": 1,
+    "event": "wake"
+   },
+   {
+    "at": 1,
+    "event": "damaged"
+   },
+   {
+    "at": 3,
+    "event": "wake"
+   }
+  ]
+ }
+}

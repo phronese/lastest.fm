@@ -1,0 +1,142 @@
+{
+ "name": "one_phone_after_uncounted_mac",
+ "what_it_protects": "a phone play after a Mac play that never counted: the second rise is held",
+ "input": {
+  "kind": "pipeline",
+  "now": 1800021600,
+  "listener_alive": 1800021600,
+  "events": [
+   {
+    "at": 1799998600,
+    "event": "start",
+    "last_alive": null
+   },
+   {
+    "at": 1800002400,
+    "state": "Playing",
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000001"
+   },
+   {
+    "at": 1800002600,
+    "state": "Playing",
+    "name": "Song 9",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000009"
+   },
+   {
+    "at": 1800002610,
+    "state": "Stopped",
+    "name": "Song 9",
+    "artist": "Band",
+    "album": "Disc",
+    "total_ms": 200000,
+    "pid": "0000000000000009"
+   }
+  ],
+  "snapshots": [
+   1800000000,
+   1800003600,
+   1800007200
+  ],
+  "count_changes": [
+   {
+    "pid": "0000000000000001",
+    "snap_at": 1800007200,
+    "prev_snap_at": 1800003600,
+    "name": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "count_before": 3,
+    "count_after": 5,
+    "played": 1800006600,
+    "moved": true
+   }
+  ],
+  "lastfm_history": [],
+  "begin_at": 1800000000,
+  "ledger_before": []
+ },
+ "expected": {
+  "mac_added": 1,
+  "result": {
+   "added": 2,
+   "waiting": 0,
+   "warn": []
+  },
+  "rows": [
+   {
+    "source": "counts",
+    "ts": 1800006199,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000001",
+    "exact": 0,
+    "status": "held",
+    "reason": "may be a Mac play of this track whose end was not seen"
+   },
+   {
+    "source": "counts",
+    "ts": 1800006400,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000001",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   },
+   {
+    "source": "mac",
+    "ts": 1800002400,
+    "title": "Song 1",
+    "artist": "Band",
+    "album": "Disc",
+    "dur": 200,
+    "pid": "0000000000000001",
+    "exact": 1,
+    "status": "would_send",
+    "reason": null
+   }
+  ],
+  "snap_done": [
+   {
+    "snap_at": 1800000000.0,
+    "prev_snap_at": null,
+    "basis": "begin",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800003600.0,
+    "prev_snap_at": 1800000000.0,
+    "basis": "empty",
+    "added": 0,
+    "note": null
+   },
+   {
+    "snap_at": 1800007200.0,
+    "prev_snap_at": 1800003600.0,
+    "basis": "listener",
+    "added": 2,
+    "note": null
+   }
+  ],
+  "mac_spent": [
+   {
+    "start": 1800002400.0,
+    "pid": "0000000000000001",
+    "snap_at": 1800007200.0
+   }
+  ]
+ }
+}

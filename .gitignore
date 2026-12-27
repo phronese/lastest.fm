@@ -1,0 +1,32 @@
+.build/
+*.app/
+*.db
+*.db-*
+*.jsonl
+.DS_Store
+DerivedData/
+*.xcuserstate
+state/
+
+# Build outputs
+build/
+*.dSYM/
+*.dmg
+*.zip
+
+# Keys and local settings
+**/Secrets.generated.swift
+*.xcconfig.local
+.env
+.env.*
+
+# Copies of databases, event files and the old engine's private files
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db.*
+*.jsonl.*
+listener.alive
+session.json
+config.json
+App/Sources/ViewerCore/Generated/

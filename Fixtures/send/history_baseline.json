@@ -1,0 +1,50 @@
+{
+ "name": "history_baseline",
+ "what_it_protects": "the first fetch is the baseline, nothing is late",
+ "input": {
+  "kind": "history_update",
+  "now": 1800000000,
+  "previous_successful_fetches": [],
+  "history_before": [],
+  "app_submissions_and_own_rows": [],
+  "fetched": [
+   {
+    "ts": 1799999900,
+    "title": "Song",
+    "artist": "Band"
+   },
+   {
+    "ts": 1799991000,
+    "title": "Two",
+    "artist": "Band"
+   }
+  ],
+  "fetch_fails": false
+ },
+ "expected": {
+  "result": {
+   "rows": 2,
+   "new": 2,
+   "late": 0,
+   "baseline": true
+  },
+  "history_after": [
+   {
+    "ts": 1799991000,
+    "title": "Two",
+    "artist": "Band",
+    "first_seen": 1800000000.0,
+    "baseline": 1,
+    "late": 0
+   },
+   {
+    "ts": 1799999900,
+    "title": "Song",
+    "artist": "Band",
+    "first_seen": 1800000000.0,
+    "baseline": 1,
+    "late": 0
+   }
+  ]
+ }
+}

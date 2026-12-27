@@ -1,0 +1,64 @@
+{
+ "name": "add_null_text",
+ "what_it_protects": "null title and artist are stored as empty strings so duplicates still collide",
+ "input": {
+  "kind": "sequence",
+  "ops": [
+   {
+    "op": "add",
+    "source": "mac",
+    "play": {
+     "ts": 100,
+     "title": null,
+     "artist": null,
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   },
+   {
+    "op": "add",
+    "source": "mac",
+    "play": {
+     "ts": 100,
+     "title": null,
+     "artist": null,
+     "album": "",
+     "dur": 200,
+     "pid": null,
+     "exact": true
+    },
+    "status": "would_send",
+    "reason": null,
+    "now": 1800001000
+   }
+  ]
+ },
+ "expected": {
+  "results": [
+   true,
+   false
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "source": "mac",
+    "ts": 100,
+    "title": "",
+    "artist": "",
+    "album": "",
+    "dur": 200,
+    "pid": null,
+    "exact": 1,
+    "status": "would_send",
+    "reason": null,
+    "first_seen": 1800001000.0,
+    "sent_at": null
+   }
+  ]
+ }
+}
