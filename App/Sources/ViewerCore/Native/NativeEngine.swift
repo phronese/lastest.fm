@@ -80,6 +80,9 @@ public actor NativeEngine: Engine {
         return true
     }
 
+    /// Whether the last check could not reach Last.fm.
+    func isOffline() async -> Bool { (try? await status())?.problems.contains { $0.kind == .offline } ?? false }
+
     /// Before the app quits: waits for a send that is under way.
     public func close() async { await engine.close() }
 
