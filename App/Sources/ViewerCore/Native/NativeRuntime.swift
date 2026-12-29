@@ -1,9 +1,10 @@
 import AppKit
 import LastestPlays
+import Network
 
-/// Keeps native mode going while the app is open: the recorder, and a check at launch, after waking and every ten
-/// minutes. The main thread only starts things. The recorder stamps on its own queue and the engine works on another,
-/// so nothing here can shift the time of a play.
+/// Keeps native mode going while the app is open: the recorder, and a check at launch, after waking, when a lost
+/// connection comes back and every ten minutes. The main thread only starts things. The recorder stamps on its own queue
+/// and the engine works on another, so nothing here can shift the time of a play.
 @MainActor
 public final class NativeRuntime {
     private let engine: NativeEngine
@@ -12,6 +13,8 @@ public final class NativeRuntime {
     private let onCheck: @MainActor () -> Void
     private var timer: Timer?
     private var wake: NSObjectProtocol?
+    private let network = NWPathMonitor()
+    private var reconnect: Reconnect!
 
     /// - onCheck: called after every check.
     public init(engine: NativeEngine, interval: TimeInterval = 600, onCheck: @escaping @MainActor () -> Void) {
@@ -19,6 +22,7 @@ public final class NativeRuntime {
         self.interval = interval
         self.onCheck = onCheck
         recorder = EventRecorder(events: engine.eventFile, alive: engine.heartbeatFile)
+        reconnect = Reconnect(isOffline: { await engine.isOffline() }) { [weak self] in self?.check() }
     }
 
     public func start() {
@@ -30,6 +34,11 @@ public final class NativeRuntime {
         wake = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.checkAfterWaking() }
         }
+        network.pathUpdateHandler = { [weak self] path in
+            let isUp = path.status == .satisfied
+            MainActor.assumeIsolated { self?.reconnect.networkChanged(isUp: isUp) }
+        }
+        network.start(queue: .main)
         check()
     }
 
@@ -38,6 +47,7 @@ public final class NativeRuntime {
         Task {
             await engine.check()
             onCheck()
+            await reconnect.checked()
         }
     }
 
@@ -63,6 +73,8 @@ public final class NativeRuntime {
         timer?.invalidate()
         timer = nil
         if let wake { NSWorkspace.shared.notificationCenter.removeObserver(wake) }
+        network.cancel()
+        reconnect.stop()
         recorder.stop()
         let engine = engine
         let (done, finish) = AsyncStream.makeStream(of: Void.self)
