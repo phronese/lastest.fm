@@ -353,20 +353,7 @@ private struct Footer: View {
                 .accessibilityHint(PauseText.help)
             }
             if model.checking { ProgressView().controlSize(.small).help("Checking for new plays") }
-            Menu {
-                Button("Check now", action: model.checkNow).disabled(model.checking || (model.mode == .python ? model.dataFolder == nil : model.native?.needsSetup != false))
-                Divider()
-                Button("Settings", action: model.openSettings)
-                Button("About Lastest.fm", action: model.openAbout)
-                Divider()
-                Button("Quit") { NSApp.terminate(nil) }
-            } label: {
-                Image(systemName: "gearshape").font(.system(size: 13)).symbolRenderingMode(.hierarchical)
-            }
-            .menuStyle(.button)
-            .menuIndicator(.hidden)
-            .fixedSize()
-            .accessibilityLabel("Menu")
+            GearMenu(model: model)
         }
         .font(.subheadline)
         .buttonStyle(QuietButtonStyle())

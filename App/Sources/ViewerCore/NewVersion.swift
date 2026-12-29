@@ -28,12 +28,12 @@ public struct NewVersion: Equatable, Sendable {
         return NewVersion(number: number, page: page)
     }
 
-    /// "0.1.0" as numbers, always three. nil for anything else.
+    /// "0.1.0" as numbers, always four, because a small fix can add one: "0.1.3.1". nil for anything else.
     private static func parts(_ version: String) -> [Int]? {
         let texts = version.split(separator: ".", omittingEmptySubsequences: false)
         let numbers = texts.compactMap { UInt32($0).map(Int.init) }
-        guard numbers.count == texts.count, (1...3).contains(numbers.count) else { return nil }
-        return numbers + Array(repeating: 0, count: 3 - numbers.count)
+        guard numbers.count == texts.count, (1...4).contains(numbers.count) else { return nil }
+        return numbers + Array(repeating: 0, count: 4 - numbers.count)
     }
 
     public static func fetch(current: String) async -> NewVersion? {

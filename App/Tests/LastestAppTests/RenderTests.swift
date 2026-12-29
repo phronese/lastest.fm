@@ -66,6 +66,20 @@ import ViewerCore
         }
     }
 
+    @Test func gearMenu() throws {
+        let model = AppModel(status: Self.status(quiet: true), dataFolder: "/data")
+        var opened: [String] = []
+        model.openSettings = { opened.append("settings") }
+        model.openAbout = { opened.append("about") }
+        let menu = GearMenu.menu(model)
+        #expect(menu.items.map(\.title) == ["Check now", "", "Settings", "About Lastest.fm", "", "Quit"])
+        #expect(menu.items.filter { !$0.isEnabled && !$0.isSeparatorItem }.isEmpty)
+        menu.performActionForItem(at: 2)
+        menu.performActionForItem(at: 3)
+        #expect(opened == ["settings", "about"])
+        #expect(GearMenu.menu(AppModel(status: nil)).items[0].isEnabled == false)
+    }
+
     /// The artist is a button on top of a row that is a button too. Each must get its own clicks.
     @Test func clicksReachTheRightPage() throws {
         _ = NSApplication.shared

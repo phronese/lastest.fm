@@ -14,7 +14,7 @@ import ViewerCore
         #expect(NewVersion.read(answer("0.10"), current: "0.9.3")?.number == "0.10")
     }
 
-    @Test(arguments: ["v0.1.0", "v0.1", "v0.0.9", "beta", "v0.2.0-beta", "v", "v1.2.3.4", "v-1.0.0"])
+    @Test(arguments: ["v0.1.0", "v0.1", "v0.0.9", "beta", "v0.2.0-beta", "v", "v1.2.3.4.5", "v-1.0.0"])
     func anythingElseIsNot(tag: String) {
         #expect(NewVersion.read(answer(tag), current: "0.1.0") == nil)
     }
@@ -23,5 +23,13 @@ import ViewerCore
         #expect(NewVersion.read(answer("v0.2.0", "https://example.com/v0.2.0"), current: "0.1.0") == nil)
         #expect(NewVersion.read(Data(#"{"message": "Not Found"}"#.utf8), current: "0.1.0") == nil)
         #expect(NewVersion.read(Data(), current: "0.1.0") == nil)
+    }
+
+    @Test func aSmallFixCanAddAFourthNumber() {
+        #expect(NewVersion.read(answer("v0.1.3.1"), current: "0.1.3")?.number == "0.1.3.1")
+        #expect(NewVersion.read(answer("v0.1.4"), current: "0.1.3.1")?.number == "0.1.4")
+        #expect(NewVersion.read(answer("v0.1.3"), current: "0.1.3.1") == nil)
+        #expect(NewVersion.read(answer("v0.1.3.1"), current: "0.1.3.1") == nil)
+        #expect(NewVersion.read(answer("v0.1.3.1.1"), current: "0.1.3.1") == nil)
     }
 }
