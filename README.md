@@ -53,7 +53,11 @@ Lastest.fm is a Mac menu bar app that scrobbles Apple Music to [Last.fm](https:/
 
 ### Download
 
-The download is temporarily unavailable. Until it is back, you can build the app from source.
+1. Get the zip from the [newest release](https://github.com/phronese/lastest.fm/releases/latest) and open it.
+2. Move Lastest.fm to your Applications folder and open it.
+3. Follow the steps in the window. Nothing you played before this is sent.
+
+The app is signed and notarised by Apple.
 
 ### Build from source
 
@@ -69,6 +73,7 @@ When you connect to Last.fm, enter your own API key and shared secret in the app
 
 ## API key
 
+- The download uses a shared key. Last.fm limits it to 50,000 requests a month for all users together.
 - If you have Last.fm Pro, please use your own key.
 - Building from source needs your own key. Under Last.fm's current rules, getting one needs Pro.
 
