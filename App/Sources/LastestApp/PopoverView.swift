@@ -331,11 +331,24 @@ private struct SetupNotice: View {
     }
 }
 
-private struct Footer: View {
+struct Footer: View {
     @ObservedObject var model: AppModel
+    @State var showsMenu = false
     @Environment(\.openURL) private var openURL
 
+    /// The choices come below the gear, so the gear stays where it is.
     var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            links
+            if showsMenu { GearMenu(model: model) { showsMenu = false } }
+        }
+        .font(.subheadline)
+        .buttonStyle(QuietButtonStyle())
+        .padding(8)
+        .onChange(of: model.isVisible) { _, visible in if !visible { showsMenu = false } }
+    }
+
+    private var links: some View {
         HStack(spacing: 4) {
             if let profile = LastfmLink.profile(model.profileName) {
                 Button { openURL(profile) } label: { Label("Open profile", systemImage: "person.crop.circle") }
@@ -353,10 +366,11 @@ private struct Footer: View {
                 .accessibilityHint(PauseText.help)
             }
             if model.checking { ProgressView().controlSize(.small).help("Checking for new plays") }
-            GearMenu(model: model)
+            Button { showsMenu.toggle() } label: {
+                Image(systemName: showsMenu ? "gearshape.fill" : "gearshape").font(.system(size: 13)).symbolRenderingMode(.hierarchical)
+            }
+            .accessibilityLabel("Menu")
+            .accessibilityValue(showsMenu ? "Open" : "Closed")
         }
-        .font(.subheadline)
-        .buttonStyle(QuietButtonStyle())
-        .padding(8)
     }
 }

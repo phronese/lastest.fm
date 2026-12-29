@@ -48,6 +48,7 @@ import ViewerCore
             outdated.newVersion = NewVersion(number: "0.2.0", page: NewVersion.latest)
             try draw(PopoverView(model: outdated), "popover-new-version" + end, dark)
             try draw(AboutView(), "about" + end, dark)
+            try draw(Footer(model: AppModel(status: Self.status(quiet: true), username: "someone", dataFolder: "/data"), showsMenu: true).frame(width: Metrics.width), "footer-menu" + end, dark)
             var left = Self.status(quiet: true)
             left.problems = [Problem(kind: .lastfmApp, text: "The Last.fm app is running, so plays on this Mac are left to it. "
                 + "To let Lastest.fm scrobble them, quit the Last.fm app. iPhone and iPad plays are still scrobbled.")]
@@ -71,13 +72,59 @@ import ViewerCore
         var opened: [String] = []
         model.openSettings = { opened.append("settings") }
         model.openAbout = { opened.append("about") }
-        let menu = GearMenu.menu(model)
-        #expect(menu.items.map(\.title) == ["Check now", "", "Settings", "About Lastest.fm", "", "Quit"])
-        #expect(menu.items.filter { !$0.isEnabled && !$0.isSeparatorItem }.isEmpty)
-        menu.performActionForItem(at: 2)
-        menu.performActionForItem(at: 3)
+        let choices = GearMenu.choices(model)
+        #expect(choices.map(\.title) == ["Check now", "Settings", "About Lastest.fm", "Quit"])
+        #expect(choices.filter { !$0.isEnabled }.isEmpty)
+        choices[1].act()
+        choices[2].act()
         #expect(opened == ["settings", "about"])
-        #expect(GearMenu.menu(AppModel(status: nil)).items[0].isEnabled == false)
+        #expect(GearMenu.choices(AppModel(status: nil))[0].isEnabled == false)
+    }
+
+    /// Through a real window: one click opens the choices, they stay open, and a click on one works.
+    @Test func gearMenuStaysOpenAfterOneClick() throws {
+        _ = NSApplication.shared
+        let model = AppModel(status: Self.status(quiet: true), dataFolder: "/data")
+        var opened = 0
+        model.openSettings = { opened += 1 }
+        let host = NSHostingView(rootView: Footer(model: model).frame(width: Metrics.width))
+        let closed = host.fittingSize.height
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless], backing: .buffered, defer: false)
+        window.contentView = host
+        window.isReleasedWhenClosed = false
+        window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+        window.orderFrontRegardless()
+        defer { window.close() }
+        func settle() {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+            window.setContentSize(host.fittingSize)
+            host.layoutSubtreeIfNeeded()
+        }
+        func click(_ x: CGFloat, fromTop y: CGFloat) throws {
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                window.sendEvent(try #require(NSEvent.mouseEvent(
+                    with: type, location: NSPoint(x: x, y: host.bounds.height - y), modifierFlags: [],
+                    timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil,
+                    eventNumber: 0, clickCount: 1, pressure: 1)))
+                RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+            }
+            settle()
+        }
+        settle()
+        let gear = Metrics.width - 24
+        try click(gear, fromTop: 20)
+        let open = host.fittingSize.height
+        #expect(open > closed + 80)
+        // This is what closed the macOS menu
+        NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: NSApp)
+        settle()
+        #expect(host.fittingSize.height == open)
+        try click(60, fromTop: 72)  // Settings
+        #expect(opened == 1 && host.fittingSize.height == closed)
+        try click(gear, fromTop: 20)
+        #expect(host.fittingSize.height == open)
+        try click(gear, fromTop: 20)
+        #expect(host.fittingSize.height == closed)
     }
 
     /// The artist is a button on top of a row that is a button too. Each must get its own clicks.
