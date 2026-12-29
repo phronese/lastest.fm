@@ -374,18 +374,19 @@ public enum LastfmApp {
     @Sendable public static func isRunning() throws -> Bool { try isRunning("/Last.fm.app/Contents/MacOS/", user: getuid()) }
 
     /// Only this user's programs count: in another account on this Mac the app cannot hear the Music of this one.
+    /// Looks at where each program is, not at its arguments: those of another check have the same path in them.
     static func isRunning(_ path: String, user: uid_t) throws -> Bool {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/pgrep")
-        process.arguments = ["-U", String(user), "-f", path]
-        process.standardInput = FileHandle.nullDevice
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
-        try process.run()
-        process.waitUntilExit()
-        // 0 is found and 1 is not found. Anything else says nothing, and then nothing may be sent.
-        guard process.terminationStatus <= 1 else { throw CheckFailed() }
-        return process.terminationStatus == 0
+        var pids = [pid_t](repeating: 0, count: 16384)
+        let used = proc_listpids(UInt32(PROC_RUID_ONLY), user, &pids, Int32(pids.count * MemoryLayout<pid_t>.stride))
+        // Without a full list it is unclear whether the app runs, and then nothing may be sent
+        let count = Int(used) / MemoryLayout<pid_t>.stride
+        guard used > 0 || (used == 0 && user != getuid()), count < pids.count else { throw CheckFailed() }
+        var buffer = [UInt8](repeating: 0, count: 4 * Int(MAXPATHLEN))
+        return pids.prefix(count).contains { pid in
+            guard pid > 0 else { return false }
+            let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
+            return length > 0 && String(decoding: buffer.prefix(Int(length)), as: UTF8.self).contains(path)
+        }
     }
 }
 

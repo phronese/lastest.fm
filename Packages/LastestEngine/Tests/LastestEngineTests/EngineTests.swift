@@ -186,15 +186,26 @@ struct EngineTests {
 
     /// The Last.fm app in another account on this Mac does not hear the Music of this one.
     @Test func onlyProgramsOfThisUserCount() throws {
-        let mark = "lastest-test-\(UUID().uuidString)", process = Process()
+        let own = try #require(Bundle.main.executablePath)
+        #expect(try LastfmApp.isRunning(own, user: getuid()))
+        #expect(try !LastfmApp.isRunning(own, user: getuid() + 1))
+        #expect(try !LastfmApp.isRunning(own + "-other", user: getuid()))
+    }
+
+    /// Two checks at the same time once found each other, because each had the name it looked for in its own arguments.
+    @Test func aProgramThatOnlyMentionsTheAppDoesNotCount() async throws {
+        let mark = "/lastest-test-\(UUID().uuidString)/", process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/sh")
         process.arguments = ["-c", "read line", mark]
         process.standardInput = Pipe()
         try process.run()
         defer { process.terminate() }
-        #expect(try LastfmApp.isRunning(mark, user: getuid()))
-        #expect(try !LastfmApp.isRunning(mark, user: getuid() + 1))
-        #expect(try !LastfmApp.isRunning(mark + "-other", user: getuid()))
+        #expect(try !LastfmApp.isRunning(mark, user: getuid()))
+        let found = try await withThrowingTaskGroup(of: Bool.self) { group in
+            for _ in 0..<100 { group.addTask { try LastfmApp.isRunning(mark, user: getuid()) } }
+            return try await group.reduce(false) { $0 || $1 }
+        }
+        #expect(!found)
     }
 
     @Test func macPlaysAreLeftToTheLastfmApp() async throws {
