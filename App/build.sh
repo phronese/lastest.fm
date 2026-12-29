@@ -13,7 +13,7 @@ if [ -n "$OUT" ]; then mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; fi
 cd "$(dirname "$0")"
 OUT="${OUT:-../build}"
 
-VERSION="0.1.3.2"
+VERSION="0.1.4"
 APP="$OUT/Lastest.fm.app"
 BUNDLE_ID="fm.lastest.app"
 
