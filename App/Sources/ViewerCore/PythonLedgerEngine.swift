@@ -74,7 +74,7 @@ public struct PythonLedgerEngine: Engine {
     static func outcome(status: String, reason: String) -> RecentPlay.Outcome {
         switch status {
         case "sent": .sent
-        case "rejected": .skipped
+        case "rejected": reason == "Last.fm.app was running and scrobbles this play itself" ? .leftToLastfmApp : .skipped
         case "unknown": .unknown
         case "held": HeldReason(reason) == .onLastfm ? .onLastfm : .review
         default: .waiting  // would_send, pending, sending

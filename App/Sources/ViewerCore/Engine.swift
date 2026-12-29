@@ -211,7 +211,11 @@ public struct HeldPlay: Codable, Equatable, Identifiable, Sendable {
 }
 
 public struct RecentPlay: Codable, Equatable, Identifiable, Sendable {
-    public enum Outcome: String, Codable, Sendable { case sent, waiting, skipped, review, onLastfm, unknown }
+    public enum Outcome: String, Codable, Sendable {
+        case sent, waiting, skipped, review, onLastfm, unknown
+        /// The Last.fm app ran, and it scrobbles Mac plays itself.
+        case leftToLastfmApp
+    }
 
     public var id: Int64
     public var source: String

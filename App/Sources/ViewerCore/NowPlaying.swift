@@ -6,6 +6,8 @@ public struct NowPlaying: Codable, Equatable, Sendable {
         case willScrobble, counted, tooShort, noLength
         /// Recorded, but not sent: somebody paused, or sending is off.
         case paused, notSent
+        /// The Last.fm app runs, and it scrobbles Mac plays itself.
+        case leftToLastfmApp
     }
 
     public var title: String

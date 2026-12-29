@@ -40,6 +40,12 @@ Lastest.fm is a Mac menu bar app that scrobbles Apple Music to [Last.fm](https:/
 - The Music app open on the Mac now and then, so that play counts from your other devices arrive.
 - A Last.fm account.
 
+## If you also use the Last.fm app
+
+The official Last.fm app for Mac scrobbles what you play on your Mac too. While it is running, Lastest.fm leaves those plays to it, so that they are not scrobbled twice. They show "Left to Last.fm app" in the list and are not sent later. iPhone and iPad plays are still scrobbled by Lastest.fm.
+
+To let Lastest.fm scrobble your Mac plays, quit the Last.fm app and make sure that it does not start again when you log in.
+
 ## Limits
 
 - iPhone and iPad plays can arrive up to a day late.

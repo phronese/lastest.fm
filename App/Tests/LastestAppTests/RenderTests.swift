@@ -48,6 +48,12 @@ import ViewerCore
             outdated.newVersion = NewVersion(number: "0.2.0", page: NewVersion.latest)
             try draw(PopoverView(model: outdated), "popover-new-version" + end, dark)
             try draw(AboutView(), "about" + end, dark)
+            var left = Self.status(quiet: true)
+            left.problems = [Problem(kind: .lastfmApp, text: "The Last.fm app is running, so plays on this Mac are left to it. "
+                + "To let Lastest.fm scrobble them, quit the Last.fm app. iPhone and iPad plays are still scrobbled.")]
+            left.nowPlaying?.verdict = .leftToLastfmApp
+            for i in left.recent.indices where left.recent[i].source == "mac" && i < 4 { left.recent[i].outcome = .leftToLastfmApp }
+            try draw(PopoverView(model: AppModel(status: left, username: "someone", dataFolder: "/data")), "popover-lastfm-app" + end, dark)
             let row = Self.status(quiet: true).recent[1]
             try draw(RecentRow(play: row, now: Self.now, hovering: true).frame(width: 320).padding(.vertical, 8), "row-hover" + end, dark)
             let glyphs = HStack(spacing: 14) {

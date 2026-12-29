@@ -65,7 +65,7 @@ private struct NowPlayingRow: View {
     private var heading: String {
         switch playing.verdict {
         case .willScrobble, .counted: "Scrobbling now"
-        case .tooShort, .noLength, .paused, .notSent: "Playing now"
+        case .tooShort, .noLength, .paused, .notSent, .leftToLastfmApp: "Playing now"
         }
     }
 
@@ -73,7 +73,7 @@ private struct NowPlayingRow: View {
         switch playing.verdict {
         case .willScrobble: "clock"
         case .counted: "checkmark.circle.fill"
-        case .tooShort, .noLength, .notSent: "minus.circle"
+        case .tooShort, .noLength, .notSent, .leftToLastfmApp: "minus.circle"
         case .paused: "pause.circle"
         }
     }

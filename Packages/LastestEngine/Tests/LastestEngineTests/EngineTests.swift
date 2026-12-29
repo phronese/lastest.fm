@@ -184,6 +184,31 @@ struct EngineTests {
         #expect(try w.statuses() == ["A": "would_send"])
     }
 
+    /// The Last.fm app in another account on this Mac does not hear the Music of this one.
+    @Test func onlyProgramsOfThisUserCount() throws {
+        let mark = "lastest-test-\(UUID().uuidString)", process = Process()
+        process.executableURL = URL(fileURLWithPath: "/bin/sh")
+        process.arguments = ["-c", "read line", mark]
+        process.standardInput = Pipe()
+        try process.run()
+        defer { process.terminate() }
+        #expect(try LastfmApp.isRunning(mark, user: getuid()))
+        #expect(try !LastfmApp.isRunning(mark, user: getuid() + 1))
+        #expect(try !LastfmApp.isRunning(mark + "-other", user: getuid()))
+    }
+
+    @Test func macPlaysAreLeftToTheLastfmApp() async throws {
+        let w = try World()
+        try w.add(100, "Mac"); try w.add(.counts, 1000, "Phone"); try w.add(3000, "Dismissed", .rejected, reason: "dismissed by hand")
+        w.appRunning.value = true
+        let engine = w.engine()
+        #expect(await engine.run().send.sent == 1)
+        let recent = try await engine.status().recent
+        #expect(recent.first { $0.title == "Mac" }?.outcome == .leftToLastfmApp)
+        #expect(recent.first { $0.title == "Phone" }?.outcome == .sent)
+        #expect(recent.first { $0.title == "Dismissed" }?.outcome == .skipped)
+    }
+
     // MARK: the Python version next to this one
 
     /// Two folders have two locks and two ledgers. Only the STOPPED file in the old one keeps Python from sending too.

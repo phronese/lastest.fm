@@ -309,7 +309,8 @@ public actor NativeEngine: Engine {
         case .tooShort: .tooShort
         case .noLength: .noLength
         case .willScrobble, .counted:
-            settings.isPaused ? .paused : !canSend ? .notSent : p.verdict == .counted ? .counted : .willScrobble
+            settings.isPaused ? .paused : !canSend ? .notSent : (try? lastfmAppRunning()) == true ? .leftToLastfmApp
+                : p.verdict == .counted ? .counted : .willScrobble
         }
         return NowPlaying(title: p.title, artist: p.artist, listened: p.listened, duration: p.duration, verdict: verdict,
                           album: p.album, pid: p.pid)

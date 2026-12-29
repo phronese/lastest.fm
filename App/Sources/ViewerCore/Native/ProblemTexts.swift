@@ -70,7 +70,8 @@ enum ProblemTexts {
         }
     }
 
-    static let lastfmApp = Problem(kind: .lastfmApp, text: "The Last.fm app is running. It scrobbles Mac plays itself, so Lastest.fm leaves them to it.")
+    static let lastfmApp = Problem(kind: .lastfmApp, text: "The Last.fm app is running, so plays on this Mac are left to it. "
+                                   + "To let Lastest.fm scrobble them, quit the Last.fm app. iPhone and iPad plays are still scrobbled.")
     static let signedOut = Problem(kind: .signedOut, text: "You are not signed in to Last.fm. Plays are recorded, but not sent.",
                                    action: .openAccount)
     static let keychain = Problem(kind: .keychain, text: "The Keychain cannot be read, so nothing is sent.", action: .openAccount)

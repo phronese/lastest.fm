@@ -42,6 +42,7 @@ public enum Words {
         case .noLength: "Unknown length, will not scrobble"
         case .paused: "Paused, will not scrobble"
         case .notSent: "Recorded, not sent"
+        case .leftToLastfmApp: "Left to the Last.fm app"
         }
     }
 
@@ -51,6 +52,7 @@ public enum Words {
         case .sent, .onLastfm: nil
         case .waiting: "Waiting"
         case .skipped: "Skipped"
+        case .leftToLastfmApp: "Left to Last.fm app"
         case .review: "To review"
         case .unknown: "Not certain"
         }

@@ -61,8 +61,8 @@ public struct LibraryReader: LibraryReading {
     }
 
     public func read() async throws -> [LibraryTrack] {
-        // Checked outside the script, because the script would open Music
-        guard try await runner.run("/usr/bin/pgrep", ["-x", "Music"], timeout: 10).status == 0 else {
+        // Checked outside the script, because the script would open Music. Music in another account does not count.
+        guard try await runner.run("/usr/bin/pgrep", ["-U", String(getuid()), "-x", "Music"], timeout: 10).status == 0 else {
             throw LibraryReadError.musicNotOpen
         }
         let result = try await runner.run("/usr/bin/osascript", ["-l", "JavaScript", "-e", LibraryScript.source],

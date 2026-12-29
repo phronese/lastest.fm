@@ -37,7 +37,11 @@ public struct NowPlaying: Equatable, Sendable {
 }
 
 public struct LedgerPlay: Equatable, Identifiable, Sendable {
-    public enum Outcome: String, Sendable { case sent, waiting, skipped, review, onLastfm, unknown }
+    public enum Outcome: String, Sendable {
+        case sent, waiting, skipped, review, onLastfm, unknown
+        /// The Last.fm app ran, and it scrobbles Mac plays itself.
+        case leftToLastfmApp
+    }
     /// What `approve` and `skip` take.
     public var id: Int64
     public var source: PlaySource
@@ -114,7 +118,7 @@ extension ScrobbleEngine {
             let reason = row.text(8)
             let outcome: LedgerPlay.Outcome = switch PlayStatus(rawValue: row.text(7) ?? "") {
             case .sent: .sent
-            case .rejected: .skipped
+            case .rejected: reason == Reason.appRuns ? .leftToLastfmApp : .skipped
             case .unknown: .unknown
             case .held: reason?.contains(Reason.onLastfm) == true ? .onLastfm : .review
             default: .waiting

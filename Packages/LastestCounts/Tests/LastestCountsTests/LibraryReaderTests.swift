@@ -35,7 +35,7 @@ struct LibraryReaderTests {
     @Test func runsTheScriptOnlyWhenMusicIsOpen() async throws {
         let closed = FakeRunner(musicRunning: false)
         await #expect(throws: LibraryReadError.musicNotOpen) { try await LibraryReader(runner: closed).read() }
-        #expect(closed.calls == [["/usr/bin/pgrep", "-x", "Music"]])
+        #expect(closed.calls == [["/usr/bin/pgrep", "-U", String(getuid()), "-x", "Music"]])
 
         let open = FakeRunner(output: Data(good.utf8))
         #expect(try await LibraryReader(runner: open).read().count == 2)

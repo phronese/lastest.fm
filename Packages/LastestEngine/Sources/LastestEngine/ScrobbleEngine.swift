@@ -371,10 +371,13 @@ public actor ScrobbleEngine {
 public enum LastfmApp {
     struct CheckFailed: Error {}
 
-    @Sendable public static func isRunning() throws -> Bool {
+    @Sendable public static func isRunning() throws -> Bool { try isRunning("/Last.fm.app/Contents/MacOS/", user: getuid()) }
+
+    /// Only this user's programs count: in another account on this Mac the app cannot hear the Music of this one.
+    static func isRunning(_ path: String, user: uid_t) throws -> Bool {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/pgrep")
-        process.arguments = ["-f", "/Last.fm.app/Contents/MacOS/"]
+        process.arguments = ["-U", String(user), "-f", path]
         process.standardInput = FileHandle.nullDevice
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
